@@ -3,6 +3,7 @@ package com.tfg.cultura.api.seeder.parser;
 import com.tfg.cultura.api.catalog.model.RolSaga;
 import com.tfg.cultura.api.catalog.model.enumerators.GameMaster;
 import com.tfg.cultura.api.categories.model.Category;
+import com.tfg.cultura.api.core.config.AppProperties;
 import com.tfg.cultura.api.sections.model.Section;
 import java.util.List;
 import java.util.Map;
@@ -11,6 +12,10 @@ import java.util.Set;
 public class RolSagaCsvParser extends ItemCsvParser {
 
 	private static final String CSV_FILE_PATH = "data/rol_sagas.csv";
+
+	public RolSagaCsvParser(AppProperties appProperties) {
+		super(appProperties.defaultImages().rolSaga());
+	}
 
 	public List<RolSaga> loadRolSagasFromCsv(Map<String, Section> sectionsByName,
 			Map<String, Category> categoriesByName) {
@@ -24,7 +29,7 @@ public class RolSagaCsvParser extends ItemCsvParser {
 		Set<Category> categories = getCategories(parseList(parts[9]), categoriesByName);
 
 		return RolSaga.builder().name(clean(parts[0])).description(clean(parts[1]))
-				.website(parseNullableString(parts[2])).imageUrl(parseNullableString(parts[3]))
+				.website(parseNullableString(parts[2])).imageUrl(imageUrlOrDefault(parts[3]))
 				.characterSheetUrl(parseNullableString(parts[4])).gameMaster(GameMaster.valueOf(clean(parts[5])))
 				.dice(parseNullableString(parts[6])).recommendedPlayers(parseNullableString(parts[7])).section(section)
 				.categories(categories).build();

@@ -137,15 +137,10 @@ public abstract class AbstractItemService<T extends Item, R extends AbstractItem
 	@Transactional
 	public void delete(String id) {
 		T item = findById(id);
-		preDeletionActions(item);
 		if (item.getImageUrl() != null && !item.getImageUrl().equals(getDefaultImageUrl())) {
 			fileService.deleteFile(item.getImageUrl());
 		}
 		repository.delete(item);
-	}
-
-	protected void preDeletionActions(T item) {
-		// Default implementation - can be overridden by subclasses
 	}
 
 	@Override

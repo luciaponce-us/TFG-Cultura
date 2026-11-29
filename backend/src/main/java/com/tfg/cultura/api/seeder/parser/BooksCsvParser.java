@@ -4,6 +4,7 @@ import com.tfg.cultura.api.catalog.model.Book;
 import com.tfg.cultura.api.catalog.model.Saga;
 import com.tfg.cultura.api.catalog.model.enumerators.BookType;
 import com.tfg.cultura.api.categories.model.Category;
+import com.tfg.cultura.api.core.config.AppProperties;
 import com.tfg.cultura.api.sections.model.Section;
 import java.util.List;
 import java.util.Map;
@@ -13,6 +14,10 @@ import org.springframework.stereotype.Component;
 public class BooksCsvParser extends ItemCsvParser {
 
 	private static final String CSV_FILE_PATH = "data/books.csv";
+
+	public BooksCsvParser(AppProperties appProperties) {
+		super(appProperties.defaultImages().book());
+	}
 
 	public List<Book> loadBooksFromCsv(Map<String, Section> sectionsByName, Map<String, Category> categoriesByName,
 			Map<String, Saga> sagasByName) {

@@ -4,6 +4,7 @@ import com.tfg.cultura.api.catalog.model.BoardGame;
 import com.tfg.cultura.api.catalog.model.enumerators.BoardGameType;
 import com.tfg.cultura.api.catalog.model.enumerators.Complexity;
 import com.tfg.cultura.api.categories.model.Category;
+import com.tfg.cultura.api.core.config.AppProperties;
 import com.tfg.cultura.api.sections.model.Section;
 import java.util.List;
 import java.util.Map;
@@ -16,6 +17,10 @@ public class BoardGameCsvParser extends ItemCsvParser {
 
 	private static final String CSV_FILE_PATH_BASE = "data/boardgames.csv";
 	private static final String CSV_FILE_PATH_EXPANSION = "data/boardgames_expansion.csv";
+
+	public BoardGameCsvParser(AppProperties appProperties) {
+		super(appProperties.defaultImages().boardGame());
+	}
 
 	public List<BoardGame> loadBaseBoardGamesFromCsv(Map<String, Section> sectionsByName,
 			Map<String, Category> categoriesByName) {

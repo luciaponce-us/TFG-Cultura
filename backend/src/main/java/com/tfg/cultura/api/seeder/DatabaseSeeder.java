@@ -9,6 +9,7 @@ import com.tfg.cultura.api.catalog.model.Saga;
 import com.tfg.cultura.api.catalog.model.Series;
 import com.tfg.cultura.api.catalog.model.VideoGame;
 import com.tfg.cultura.api.categories.model.Category;
+import com.tfg.cultura.api.core.config.AppProperties;
 import com.tfg.cultura.api.sections.model.Section;
 import com.tfg.cultura.api.seeder.parser.BoardGameCsvParser;
 import com.tfg.cultura.api.seeder.parser.BooksCsvParser;
@@ -44,6 +45,7 @@ public class DatabaseSeeder implements CommandLineRunner {
 
 	private final MongoTemplate mongoTemplate;
 	private final PasswordEncoder passwordEncoder;
+	private final AppProperties appProperties;
 
 	private static final Logger logger = LoggerFactory.getLogger("appLogger");
 
@@ -187,7 +189,8 @@ public class DatabaseSeeder implements CommandLineRunner {
 			Map<String, Saga> sagasByName) {
 		logger.info("📖 Creando colección: books");
 
-		List<Book> booksFromCsv = new BooksCsvParser().loadBooksFromCsv(sectionsByName, categoriesByName, sagasByName);
+		List<Book> booksFromCsv = new BooksCsvParser(appProperties).loadBooksFromCsv(sectionsByName, categoriesByName,
+				sagasByName);
 
 		Collection<Book> books = mongoTemplate.insertAll(booksFromCsv);
 
@@ -198,8 +201,8 @@ public class DatabaseSeeder implements CommandLineRunner {
 			Map<String, Saga> sagasByName) {
 		logger.info("🎬 Creando colección: movies");
 
-		List<Movie> moviesFromCsv = new MovieCsvParser().loadMoviesFromCsv(sectionsByName, categoriesByName,
-				sagasByName);
+		List<Movie> moviesFromCsv = new MovieCsvParser(appProperties).loadMoviesFromCsv(sectionsByName,
+				categoriesByName, sagasByName);
 
 		Collection<Movie> movies = mongoTemplate.insertAll(moviesFromCsv);
 
@@ -209,7 +212,8 @@ public class DatabaseSeeder implements CommandLineRunner {
 	private void seedSeries(Map<String, Section> sectionsByName, Map<String, Category> categoriesByName) {
 		logger.info("📺 Creando colección: series");
 
-		List<Series> seriesFromCsv = new SeriesCsvParser().loadSeriesFromCsv(sectionsByName, categoriesByName);
+		List<Series> seriesFromCsv = new SeriesCsvParser(appProperties).loadSeriesFromCsv(sectionsByName,
+				categoriesByName);
 
 		Collection<Series> series = mongoTemplate.insertAll(seriesFromCsv);
 
@@ -219,13 +223,13 @@ public class DatabaseSeeder implements CommandLineRunner {
 	private void seedBoardGames(Map<String, Section> sectionsByName, Map<String, Category> categoriesByName) {
 		logger.info("🎲 Creando colección: boardgames");
 
-		List<BoardGame> baseBoardGames = new BoardGameCsvParser().loadBaseBoardGamesFromCsv(sectionsByName,
+		List<BoardGame> baseBoardGames = new BoardGameCsvParser(appProperties).loadBaseBoardGamesFromCsv(sectionsByName,
 				categoriesByName);
 		Map<String, BoardGame> baseGamesByName = baseBoardGames.stream()
 				.collect(Collectors.toMap(BoardGame::getName, Function.identity()));
 
-		List<BoardGame> expansionBoardGames = new BoardGameCsvParser().loadBoardGamesExpansionFromCsv(sectionsByName,
-				categoriesByName, baseGamesByName);
+		List<BoardGame> expansionBoardGames = new BoardGameCsvParser(appProperties)
+				.loadBoardGamesExpansionFromCsv(sectionsByName, categoriesByName, baseGamesByName);
 
 		Collection<BoardGame> allBoardGames = mongoTemplate.insertAll(baseBoardGames);
 		allBoardGames.addAll(mongoTemplate.insertAll(expansionBoardGames));
@@ -236,7 +240,8 @@ public class DatabaseSeeder implements CommandLineRunner {
 	private List<RolSaga> seedRolSagas(Map<String, Section> sectionsByName, Map<String, Category> categoriesByName) {
 		logger.info("🎲 Creando colección: rol_sagas");
 
-		List<RolSaga> rolSagasFromCsv = new RolSagaCsvParser().loadRolSagasFromCsv(sectionsByName, categoriesByName);
+		List<RolSaga> rolSagasFromCsv = new RolSagaCsvParser(appProperties).loadRolSagasFromCsv(sectionsByName,
+				categoriesByName);
 
 		Collection<RolSaga> rolSagas = mongoTemplate.insertAll(rolSagasFromCsv);
 
@@ -248,8 +253,8 @@ public class DatabaseSeeder implements CommandLineRunner {
 			Map<String, Section> sectionsByName) {
 		logger.info("🎲 Creando colección: rol_games");
 
-		List<RolGame> rolGamesFromCsv = new RolGameCsvParser().loadRolGamesFromCsv(sagasByName, categoriesByName,
-				sectionsByName);
+		List<RolGame> rolGamesFromCsv = new RolGameCsvParser(appProperties).loadRolGamesFromCsv(sagasByName,
+				categoriesByName, sectionsByName);
 
 		Collection<RolGame> rolGames = mongoTemplate.insertAll(rolGamesFromCsv);
 
@@ -259,7 +264,7 @@ public class DatabaseSeeder implements CommandLineRunner {
 	private void seedVideoGames(Map<String, Section> sectionsByName, Map<String, Category> categoriesByName) {
 		logger.info("🎮 Creando colección: videogames");
 
-		List<VideoGame> videoGamesFromCsv = new VideoGameCsvParser().loadVideoGamesFromCsv(sectionsByName,
+		List<VideoGame> videoGamesFromCsv = new VideoGameCsvParser(appProperties).loadVideoGamesFromCsv(sectionsByName,
 				categoriesByName);
 
 		Collection<VideoGame> videoGames = mongoTemplate.insertAll(videoGamesFromCsv);
