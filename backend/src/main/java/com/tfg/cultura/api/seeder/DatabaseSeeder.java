@@ -201,8 +201,8 @@ public class DatabaseSeeder implements CommandLineRunner {
 			Map<String, Saga> sagasByName) {
 		logger.info("🎬 Creando colección: movies");
 
-		List<Movie> moviesFromCsv = new MovieCsvParser(appProperties).loadMoviesFromCsv(sectionsByName, categoriesByName,
-				sagasByName);
+		List<Movie> moviesFromCsv = new MovieCsvParser(appProperties).loadMoviesFromCsv(sectionsByName,
+				categoriesByName, sagasByName);
 
 		Collection<Movie> movies = mongoTemplate.insertAll(moviesFromCsv);
 
