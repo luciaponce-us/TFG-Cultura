@@ -13,13 +13,24 @@ import java.util.stream.Collectors;
 
 public abstract class ItemCsvParser extends CsvParser {
 
+	private final String defaultImageUrl;
+
+	public ItemCsvParser(String defaultImageUrl) {
+		this.defaultImageUrl = defaultImageUrl;
+	}
+
+	protected String imageUrlOrDefault(String value) {
+		String imageUrl = parseNullableString(value);
+		return imageUrl == null || imageUrl.isBlank() ? defaultImageUrl : imageUrl;
+	}
+
 	protected void fillItemFields(Item.ItemBuilder<?, ?> builder, String[] parts,
 			Map<String, Category> categoriesByName, Map<String, Section> sectionsByName) {
 
 		Set<Category> categories = getCategories(parseList(parts[13]), categoriesByName);
 		Section section = getSection(parseNullableString(parts[12]), sectionsByName);
 
-		builder.name(clean(parts[0])).description(parseNullableString(parts[1])).imageUrl(parseNullableString(parts[2]))
+		builder.name(clean(parts[0])).description(parseNullableString(parts[1])).imageUrl(imageUrlOrDefault(parts[2]))
 				.condition(ItemCondition.valueOf(clean(parts[3]))).comments(parseNullableString(parts[4]))
 				.loanAvailable(Boolean.parseBoolean(parts[5])).publicated(Boolean.parseBoolean(parts[6]))
 				.purchasedAt(parseLocalDate(parts[7])).price(BigDecimal.valueOf(Double.parseDouble(clean(parts[8]))))
