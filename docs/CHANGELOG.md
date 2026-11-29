@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.1](https://github.com/luciaponce-us/TFG-Cultura/compare/v1.2.0...v1.2.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* **seeder:** :ambulance: use application properties for item image placeholders in seeders ([88321d4](https://github.com/luciaponce-us/TFG-Cultura/commit/88321d45a845b3678236ed85faa47c7091f5cab5)), closes [#93](https://github.com/luciaponce-us/TFG-Cultura/issues/93)
+* **seeder:** :bug: change ItemCsvParser constructor visibility to protected ([8956ef8](https://github.com/luciaponce-us/TFG-Cultura/commit/8956ef833e69f5343551ef64f811b05755134a60))
+
 ## [1.2.0](https://github.com/luciaponce-us/TFG-Cultura/compare/v1.1.0...v1.2.0) (2026-10-01)
 
 
