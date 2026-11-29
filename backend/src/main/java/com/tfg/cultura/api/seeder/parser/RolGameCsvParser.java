@@ -4,6 +4,7 @@ import com.tfg.cultura.api.catalog.model.RolGame;
 import com.tfg.cultura.api.catalog.model.RolSaga;
 import com.tfg.cultura.api.catalog.model.enumerators.RolBookType;
 import com.tfg.cultura.api.categories.model.Category;
+import com.tfg.cultura.api.core.config.AppProperties;
 import com.tfg.cultura.api.sections.model.Section;
 import java.util.List;
 import java.util.Map;
@@ -11,6 +12,10 @@ import java.util.Map;
 public class RolGameCsvParser extends ItemCsvParser {
 
 	private static final String CSV_FILE_PATH = "data/rol_games.csv";
+
+	public RolGameCsvParser(AppProperties appProperties) {
+		super(appProperties.defaultImages().rolGame());
+	}
 
 	public List<RolGame> loadRolGamesFromCsv(Map<String, RolSaga> sagasByName, Map<String, Category> categoriesByName,
 			Map<String, Section> sectionsByName) {

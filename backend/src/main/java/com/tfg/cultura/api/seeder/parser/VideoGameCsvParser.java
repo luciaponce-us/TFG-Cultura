@@ -3,6 +3,7 @@ package com.tfg.cultura.api.seeder.parser;
 import com.tfg.cultura.api.catalog.model.VideoGame;
 import com.tfg.cultura.api.catalog.model.enumerators.Platform;
 import com.tfg.cultura.api.categories.model.Category;
+import com.tfg.cultura.api.core.config.AppProperties;
 import com.tfg.cultura.api.sections.model.Section;
 import java.util.List;
 import java.util.Map;
@@ -10,6 +11,10 @@ import java.util.Map;
 public class VideoGameCsvParser extends ItemCsvParser {
 
 	private static final String CSV_FILE_PATH = "data/videogames.csv";
+
+	public VideoGameCsvParser(AppProperties appProperties) {
+		super(appProperties.defaultImages().videoGame());
+	}
 
 	public List<VideoGame> loadVideoGamesFromCsv(Map<String, Section> sectionsByName,
 			Map<String, Category> categoriesByName) {

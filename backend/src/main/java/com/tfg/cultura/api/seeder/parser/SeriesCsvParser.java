@@ -6,6 +6,7 @@ import com.tfg.cultura.api.catalog.model.SeriesInfo;
 import com.tfg.cultura.api.catalog.model.enumerators.Format;
 import com.tfg.cultura.api.catalog.model.enumerators.SeriesStatus;
 import com.tfg.cultura.api.categories.model.Category;
+import com.tfg.cultura.api.core.config.AppProperties;
 import com.tfg.cultura.api.sections.model.Section;
 import java.util.ArrayList;
 import java.util.List;
@@ -14,6 +15,10 @@ import java.util.Map;
 public class SeriesCsvParser extends ItemCsvParser {
 
 	private static final String CSV_FILE_PATH = "data/series.csv";
+
+	public SeriesCsvParser(AppProperties appProperties) {
+		super(appProperties.defaultImages().series());
+	}
 
 	public List<Series> loadSeriesFromCsv(Map<String, Section> sectionsByName, Map<String, Category> categoriesByName) {
 

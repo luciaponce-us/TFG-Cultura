@@ -5,6 +5,7 @@ import com.tfg.cultura.api.catalog.model.MovieInfo;
 import com.tfg.cultura.api.catalog.model.Saga;
 import com.tfg.cultura.api.catalog.model.enumerators.Format;
 import com.tfg.cultura.api.categories.model.Category;
+import com.tfg.cultura.api.core.config.AppProperties;
 import com.tfg.cultura.api.sections.model.Section;
 import java.util.List;
 import java.util.Map;
@@ -14,6 +15,10 @@ import org.springframework.stereotype.Component;
 public class MovieCsvParser extends ItemCsvParser {
 
 	private static final String CSV_FILE_PATH = "data/movies.csv";
+
+	public MovieCsvParser(AppProperties appProperties) {
+		super(appProperties.defaultImages().movie());
+	}
 
 	public List<Movie> loadMoviesFromCsv(Map<String, Section> sectionsByName, Map<String, Category> categoriesByName,
 			Map<String, Saga> sagasByName) {

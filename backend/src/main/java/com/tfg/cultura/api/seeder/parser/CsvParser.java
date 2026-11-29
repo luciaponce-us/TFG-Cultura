@@ -51,6 +51,9 @@ public abstract class CsvParser {
 	}
 
 	protected static String parseNullableString(String value) {
+		if (value == null) {
+			return null;
+		}
 
 		value = clean(value);
 
