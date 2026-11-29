@@ -15,7 +15,7 @@ public abstract class ItemCsvParser extends CsvParser {
 
 	private final String defaultImageUrl;
 
-	public ItemCsvParser(String defaultImageUrl) {
+	protected ItemCsvParser(String defaultImageUrl) {
 		this.defaultImageUrl = defaultImageUrl;
 	}
 
