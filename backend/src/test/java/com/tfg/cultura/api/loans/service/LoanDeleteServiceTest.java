@@ -2,6 +2,7 @@ package com.tfg.cultura.api.loans.service;
 
 import static com.tfg.cultura.api.users.factory.UserFactory.mockLoggedUser;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -10,6 +11,7 @@ import com.tfg.cultura.api.core.exception.UnathenticatedException;
 import com.tfg.cultura.api.core.exception.UnauthorizedException;
 import com.tfg.cultura.api.loans.factory.LoanFactory;
 import com.tfg.cultura.api.loans.model.Loan;
+import com.tfg.cultura.api.loans.model.enumerators.LoanStatus;
 import com.tfg.cultura.api.loans.repository.LoanRepository;
 import com.tfg.cultura.api.users.jwt.CustomUserDetailsService;
 import com.tfg.cultura.api.users.service.UserService;
@@ -46,7 +48,20 @@ class LoanDeleteServiceTest {
 	}
 
 	@Test
-	void should_delete_loan_successfully_when_current_user_is_owner() {
+	void should_delete_cancelled_loan_successfully_when_current_user_is_owner() {
+		loan.setStatus(LoanStatus.CANCELLED);
+		when(loanRepository.findByCode(loanCode)).thenReturn(Optional.of(loan));
+		mockLoggedUser(userDetailsService);
+		when(userService.currentUserIsAdmin()).thenReturn(false);
+
+		loanDeleteService.deleteLoan(loanCode);
+
+		verify(loanRepository).delete(loan);
+	}
+
+	@Test
+	void should_delete_rejected_loan_successfully_when_current_user_is_owner() {
+		loan.setStatus(LoanStatus.REJECTED);
 		when(loanRepository.findByCode(loanCode)).thenReturn(Optional.of(loan));
 		mockLoggedUser(userDetailsService);
 		when(userService.currentUserIsAdmin()).thenReturn(false);
@@ -94,6 +109,17 @@ class LoanDeleteServiceTest {
 		when(userService.currentUserIsAdmin()).thenReturn(false);
 
 		assertThrows(UnauthorizedException.class, () -> loanDeleteService.deleteLoan(loanCode));
+	}
+
+	@Test
+	void should_throw_exception_when_owner_deletes_loan_with_invalid_status() {
+		when(loanRepository.findByCode(loanCode)).thenReturn(Optional.of(loan));
+		mockLoggedUser(userDetailsService);
+		when(userService.currentUserIsAdmin()).thenReturn(false);
+
+		assertThrows(UnauthorizedException.class, () -> loanDeleteService.deleteLoan(loanCode));
+
+		verify(loanRepository, never()).delete(loan);
 	}
 
 	@Test
