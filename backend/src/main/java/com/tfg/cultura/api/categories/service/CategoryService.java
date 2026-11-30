@@ -24,16 +24,20 @@ public class CategoryService {
 
 	private static final Logger logger = LoggerFactory.getLogger("categoriesLogger");
 
+	private void checkCategoryExists(String name) throws DuplicationException {
+		boolean exists = categoryRepository.existsByName(name);
+		if (exists) {
+			throw new DuplicationException(logger, Map.of("name", "Ya existe una categoría con el nombre: " + name));
+		}
+	}
+
 	// CREATE
 
 	public Category createCategory(CategoryRequest request) throws DuplicationException {
 		String name = request.getName();
 		String color = request.getColor();
 
-		boolean exists = categoryRepository.existsByName(name);
-		if (exists) {
-			throw new DuplicationException(logger, Map.of("name", "Ya existe una categoría con el nombre: " + name));
-		}
+		checkCategoryExists(name);
 
 		Category category = Category.builder().name(name).color(color).build();
 
@@ -66,7 +70,12 @@ public class CategoryService {
 
 	public Category updateCategory(String id, CategoryRequest request) throws NotFoundException {
 		Category category = findCategoryById(id);
-		category.setName(request.getName());
+		String newName = request.getName();
+		boolean nameChanged = !category.getName().equals(newName);
+		if (nameChanged) {
+			checkCategoryExists(newName);
+		}
+		category.setName(newName);
 		category.setColor(request.getColor());
 		return categoryRepository.save(category);
 	}
