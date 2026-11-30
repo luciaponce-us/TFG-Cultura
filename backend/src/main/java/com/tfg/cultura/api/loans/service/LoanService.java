@@ -40,12 +40,15 @@ public class LoanService {
 		return res;
 	}
 
+	protected boolean currentUserIsAdmin() throws UnathenticatedException {
+		return userService.currentUserIsAdmin();
+	}
+
 	private void checkCurrentUserIsLoanOwnerOrAdmin(Loan loan)
 			throws UnauthorizedException, UnathenticatedException, NotFoundException {
-		boolean isAdmin = userService.currentUserIsAdmin();
-		if (isAdmin)
+		if (currentUserIsAdmin()) {
 			return; // Si es administrador, no necesita verificar la propiedad del préstamo
-
+		}
 		String currentUserId = userDetailsService.getCurrentUserDetails().getId();
 		boolean isLoanOwner = loan.getUserId().equals(currentUserId);
 		if (!isLoanOwner) {
