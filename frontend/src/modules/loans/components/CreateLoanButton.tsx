@@ -40,7 +40,9 @@ export function CreateLoanButton({
     });
   }
 
-  const message = loanAvailable? "Solicitar préstamo" : "Préstamo no disponible";
+  const message = loanAvailable
+    ? "Solicitar préstamo"
+    : "Préstamo no disponible";
 
   return (
     <>

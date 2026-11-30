@@ -5,9 +5,7 @@ import { toaster } from "@/modules/core/components/toaster/toaster";
 import { createLoan } from "../service/loan.service";
 import { isApiError } from "@/modules/core/utils/utils";
 
-export function useCreateLoan(
-  loanData: LoanCreateRequest
-) {
+export function useCreateLoan(loanData: LoanCreateRequest) {
   const { token } = useAuth();
   const queryClient = useQueryClient();
 

@@ -15,7 +15,12 @@ import { useState } from "react";
 import { AdminItemInfoSideBar, ItemDescription } from "../components";
 import { useAuth } from "@/modules/core/context/useAuth";
 import { CategoryTag } from "@/modules/categories/components/CategoryTag";
-import { toLoanItemType, type CreateItemDialogProps, type Item, type ItemType } from "../types";
+import {
+  toLoanItemType,
+  type CreateItemDialogProps,
+  type Item,
+  type ItemType,
+} from "../types";
 import { ItemImage } from "../components/ItemImage";
 import { CreateLoanButton } from "@/modules/loans/components/CreateLoanButton";
 
@@ -116,10 +121,20 @@ export function ItemPage<T extends Item>({
                     </Text>
                   )}
                 </VStack>
-                <CreateLoanButton itemId={item.id} itemType={toLoanItemType(itemType)} loanAvailable={item.loanAvailable} hideBelow="md" />
+                <CreateLoanButton
+                  itemId={item.id}
+                  itemType={toLoanItemType(itemType)}
+                  loanAvailable={item.loanAvailable}
+                  hideBelow="md"
+                />
               </HStack>
               <Box alignSelf="flex-end">
-                <CreateLoanButton itemId={item.id} itemType={toLoanItemType(itemType)} loanAvailable={item.loanAvailable} hideFrom="md" />
+                <CreateLoanButton
+                  itemId={item.id}
+                  itemType={toLoanItemType(itemType)}
+                  loanAvailable={item.loanAvailable}
+                  hideFrom="md"
+                />
               </Box>
 
               <ItemDescription description={item.description} />
@@ -199,5 +214,3 @@ export function ItemPage<T extends Item>({
     </>
   );
 }
-
-

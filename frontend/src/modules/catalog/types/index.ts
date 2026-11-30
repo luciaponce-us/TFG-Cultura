@@ -131,20 +131,20 @@ export type ItemType = (typeof ITEM_TYPES)[keyof typeof ITEM_TYPES];
 
 // TODO: Unificar estos tipos para que sean iguales
 export function toLoanItemType(itemType: ItemType): LoanItemType {
-    switch (itemType) {
-        case "BOARD_GAME":
-            return "BOARDGAME";
-        case "BOOK":
-            return "BOOK";
-        case "MOVIE":
-            return "MOVIE";
-        case "ROL_GAME":
-            return "ROLGAME";
-        case "SERIES":
-            return "SERIES";
-        case "VIDEO_GAME":
-            return "VIDEOGAME";
-    }
+  switch (itemType) {
+    case "BOARD_GAME":
+      return "BOARDGAME";
+    case "BOOK":
+      return "BOOK";
+    case "MOVIE":
+      return "MOVIE";
+    case "ROL_GAME":
+      return "ROLGAME";
+    case "SERIES":
+      return "SERIES";
+    case "VIDEO_GAME":
+      return "VIDEOGAME";
+  }
 }
 
 export function getItemTypeUrl(type: ItemType): string {

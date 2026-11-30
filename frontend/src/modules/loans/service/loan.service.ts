@@ -8,7 +8,10 @@ import {
 import type { LoanCreateRequest, LoanResponse } from "../types";
 import { LOAN_ROUTES } from "../routes";
 
-export async function createLoan(token: string, request: LoanCreateRequest): Promise<LoanResponse> {
+export async function createLoan(
+  token: string,
+  request: LoanCreateRequest,
+): Promise<LoanResponse> {
   const res = await fetchWithTimeout(LOAN_ROUTES.BASE, {
     method: "POST",
     headers: { ...authHeaders(token), ...jsonHeaders },
