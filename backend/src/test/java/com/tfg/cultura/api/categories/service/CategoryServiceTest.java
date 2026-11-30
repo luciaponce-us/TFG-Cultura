@@ -175,7 +175,7 @@ class CategoryServiceTest {
 		CategoryRequest request = CategoryRequest.builder().name(existingName).color(category.getColor()).build();
 
 		assertThrows(DuplicationException.class, () -> service.updateCategory(id, request));
-		
+
 		verify(categoryRepository).existsByName(existingName);
 		verify(categoryRepository, never()).save(any());
 	}
