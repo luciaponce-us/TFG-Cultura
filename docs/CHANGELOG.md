@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.2](https://github.com/luciaponce-us/TFG-Cultura/compare/v1.2.1...v1.2.2) (2026-11-30)
+
+
+### Bug Fixes
+
+* **categories:** :ambulance: prevent duplicate names when updating a category ([79e2b14](https://github.com/luciaponce-us/TFG-Cultura/commit/79e2b14c46830547fc7398580c4a7696c0d5693d))
+* **categories:** :ambulance: prevent duplicate names when updating a category ([cad3c67](https://github.com/luciaponce-us/TFG-Cultura/commit/cad3c670336bbb1330b4ebc0c9aed539a3ca83e3)), closes [#94](https://github.com/luciaponce-us/TFG-Cultura/issues/94)
+* **categories:** :bug: refactor should_throw_when_updating_category_to_an_existing_name test ([f039136](https://github.com/luciaponce-us/TFG-Cultura/commit/f0391367762ccd0b14d2d551f1c98bc5f262de94)), closes [#94](https://github.com/luciaponce-us/TFG-Cultura/issues/94)
+
 ## [1.2.1](https://github.com/luciaponce-us/TFG-Cultura/compare/v1.2.0...v1.2.1) (2026-11-29)
 
 
