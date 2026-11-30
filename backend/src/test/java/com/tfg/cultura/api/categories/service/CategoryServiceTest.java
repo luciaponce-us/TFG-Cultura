@@ -149,6 +149,7 @@ class CategoryServiceTest {
 	void should_update_category() {
 
 		when(categoryRepository.findById(category.getId())).thenReturn(Optional.of(category));
+		when(categoryRepository.existsByName("Science Fiction")).thenReturn(false);
 
 		when(categoryRepository.save(any(Category.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
@@ -161,6 +162,22 @@ class CategoryServiceTest {
 		assertEquals("Science Fiction", result.getName());
 
 		verify(categoryRepository).save(result);
+		verify(categoryRepository).existsByName("Science Fiction");
+	}
+
+	@Test
+	void should_throw_when_updating_category_to_an_existing_name() {
+		String existingName = anotherCategory.getName();
+		when(categoryRepository.findById(category.getId())).thenReturn(Optional.of(category));
+		when(categoryRepository.existsByName(existingName)).thenReturn(true);
+
+		CategoryRequest request = CategoryRequest.builder().name(existingName).color(category.getColor()).build();
+
+		assertThrows(DuplicationException.class, () -> service.updateCategory(category.getId(), request));
+
+		assertEquals("Test Category", category.getName());
+		verify(categoryRepository).existsByName(existingName);
+		verify(categoryRepository, never()).save(any());
 	}
 
 	@Test
