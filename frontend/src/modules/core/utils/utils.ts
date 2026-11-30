@@ -1,4 +1,5 @@
 export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL as string;
+export const FRONTEND_URL = window.location.origin;
 import type { ChangeEvent, Dispatch, SetStateAction } from "react";
 import type { ApiError } from "../types";
 import { ApiException } from "../types";

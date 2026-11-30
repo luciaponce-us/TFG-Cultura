@@ -1,4 +1,5 @@
 import type { Category } from "@/modules/categories/types";
+import type { LoanItemType } from "@/modules/loans/types";
 import type { SectionReference } from "@/modules/sections/types";
 
 export interface FiltersGetAllItems {
@@ -127,6 +128,24 @@ export const ITEM_TYPES = {
 } as const;
 
 export type ItemType = (typeof ITEM_TYPES)[keyof typeof ITEM_TYPES];
+
+// TODO: Unificar estos tipos para que sean iguales
+export function toLoanItemType(itemType: ItemType): LoanItemType {
+    switch (itemType) {
+        case "BOARD_GAME":
+            return "BOARDGAME";
+        case "BOOK":
+            return "BOOK";
+        case "MOVIE":
+            return "MOVIE";
+        case "ROL_GAME":
+            return "ROLGAME";
+        case "SERIES":
+            return "SERIES";
+        case "VIDEO_GAME":
+            return "VIDEOGAME";
+    }
+}
 
 export function getItemTypeUrl(type: ItemType): string {
   switch (type) {
