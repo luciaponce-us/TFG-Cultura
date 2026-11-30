@@ -25,7 +25,7 @@ public class LoanDeleteService extends LoanService {
 	public void deleteLoan(String loanCode) throws NotFoundException, UnauthorizedException, UnathenticatedException {
 		String sanitizedCode = sanitize(loanCode);
 		Loan loan = findLoanByCode(sanitizedCode);
-		if(!currentUserIsAdmin()) {
+		if (!currentUserIsAdmin()) {
 			LoanStatus status = loan.getStatus();
 			boolean isValidStatus = status == LoanStatus.CANCELLED || status == LoanStatus.REJECTED;
 			if (!isValidStatus) {
