@@ -6,6 +6,7 @@ interface CustomDialogProps {
   setIsOpen: (open: boolean) => void;
   title: string;
   children?: React.ReactNode;
+  customFooter?: React.ReactNode;
 }
 
 export function CustomDialog({
@@ -13,9 +14,10 @@ export function CustomDialog({
   setIsOpen,
   title,
   children,
+  customFooter,
 }: CustomDialogProps) {
   return (
-    <Dialog.Root open={isOpen} onOpenChange={(e) => setIsOpen(e.open)} modal>
+    <Dialog.Root open={isOpen} onOpenChange={(e) => setIsOpen(e.open)} modal >
       <Portal>
         <Dialog.Backdrop />
         <Dialog.Positioner>
@@ -23,7 +25,7 @@ export function CustomDialog({
             maxH="80vh"
             overflow="hidden"
             borderRadius="xl"
-            bg="background"
+            bg="background.50"
           >
             <Dialog.CloseTrigger />
             <Dialog.Header>
@@ -33,9 +35,11 @@ export function CustomDialog({
             </Dialog.Header>
             <Dialog.Body>{children}</Dialog.Body>
             <Dialog.Footer>
-              <CustomButton onClick={() => setIsOpen(false)}>
-                Volver
-              </CustomButton>
+              {customFooter || (
+                <CustomButton onClick={() => setIsOpen(false)}>
+                  Volver
+                </CustomButton>
+              )}
             </Dialog.Footer>
           </Dialog.Content>
         </Dialog.Positioner>
