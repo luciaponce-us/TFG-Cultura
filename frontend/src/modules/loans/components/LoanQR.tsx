@@ -1,8 +1,14 @@
 import { QrCode } from "@chakra-ui/react";
 import { LOAN_QR_URL } from "../routes";
 
-export function LoanQR({ loanCode, size }: { loanCode: string; size?: "sm" | "md" | "lg" | "xl" }) {
-return (
+export function LoanQR({
+  loanCode,
+  size,
+}: {
+  loanCode: string;
+  size?: "sm" | "md" | "lg" | "xl";
+}) {
+  return (
     <QrCode.Root
       value={LOAN_QR_URL(loanCode)}
       size={size || "xl"}

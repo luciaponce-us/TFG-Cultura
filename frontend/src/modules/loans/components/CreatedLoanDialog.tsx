@@ -67,7 +67,13 @@ export function CreatedLoanDialog({
   );
 }
 
-const Footer = ({ setIsOpen, loanCode }: { setIsOpen: (isOpen: boolean) => void; loanCode: string | undefined }) => {
+const Footer = ({
+  setIsOpen,
+  loanCode,
+}: {
+  setIsOpen: (isOpen: boolean) => void;
+  loanCode: string | undefined;
+}) => {
   const navigate = useNavigate();
   return (
     <HStack>
