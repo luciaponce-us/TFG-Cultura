@@ -73,8 +73,8 @@ export const system = createSystem(defaultConfig, {
       fontSizes: {
         xs: { value: "12px" },
         sm: { value: "15px" },
-        md: { value: "18px" },
-        lg: { value: "20px" },
+        md: { value: "20px" },
+        lg: { value: "25px" },
         xl: { value: "32px" },
       },
 
