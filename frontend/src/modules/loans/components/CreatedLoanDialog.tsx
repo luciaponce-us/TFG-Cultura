@@ -1,7 +1,8 @@
-import { CustomButton, CustomDialog } from "@/modules/core/components";
+import { CustomButton, CustomDialog, TextSecondary } from "@/modules/core/components";
 import type { LoanResponse } from "../types";
-import { Box, Text, VStack, QrCode, Spinner } from "@chakra-ui/react";
+import { Box, Text, VStack, QrCode, Spinner, Heading, HStack } from "@chakra-ui/react";
 import { LOAN_QR_URL } from "../routes";
+import { useNavigate } from "react-router-dom";
 
 interface CreatedLoanDialogProps {
   loan: LoanResponse | undefined;
@@ -19,27 +20,36 @@ export function CreatedLoanDialog({
       isOpen={isOpen}
       setIsOpen={setIsOpen}
       title="Préstamo solicitado"
+      customFooter={<Footer setIsOpen={setIsOpen} loanCode={loan?.code} />}
     >
       {loan && (
         <>
-          <VStack>
-            <Text>
-              Tu préstamo ha sido solicitado con éxito. El código de tu préstamo
-              es:
-            </Text>
+          <VStack gap={4}>
+            <Text>Tu préstamo ha sido solicitado con éxito.</Text>
+            <Text>El código de tu préstamo es:</Text>
             <Box
-              bg="gray.100"
+              bg="principal.100"
               p={4}
               borderRadius="md"
               w="100%"
               textAlign="center"
             >
-              <Text fontSize="xl" fontWeight="bold">
-                {loan.code}
-              </Text>
+              <Heading>{loan.code}</Heading>
             </Box>
           </VStack>
-          <QRCode loanCode={loan.code} />
+          <Box
+            mt={4}
+            mb={2}
+            display="flex"
+            justifyContent="center"
+            alignItems="center"
+          >
+            <QRCode loanCode={loan.code} />
+          </Box>
+          <TextSecondary textAlign="center">
+            Muéstrale el código QR a un colaborador o encargado de cultura para
+            que puedan aceptar tu préstamo.
+          </TextSecondary>
         </>
       )}
 
@@ -59,17 +69,41 @@ interface QRCodeProps {
 
 const QRCode = ({ loanCode }: QRCodeProps) => {
   return (
-    <QrCode.Root value={LOAN_QR_URL(loanCode)} size="lg">
+    <QrCode.Root
+      value={LOAN_QR_URL(loanCode)}
+      size="xl"
+      bg="background.50"
+      color="principal.800"
+      borderRadius="md"
+      display="flex"
+      flexDirection="column"
+    >
       <QrCode.Frame>
         <QrCode.Pattern />
       </QrCode.Frame>
-      <QrCode.DownloadTrigger
-        fileName="qrcode.png"
-        mimeType="image/png"
-        asChild
-      >
-        <CustomButton>Descargar QR</CustomButton>
-      </QrCode.DownloadTrigger>
     </QrCode.Root>
   );
 };
+
+const Footer = ({ setIsOpen, loanCode }: { setIsOpen: (isOpen: boolean) => void; loanCode: string | undefined }) => {
+  const navigate = useNavigate();
+  return (
+    <HStack>
+      <CustomButton
+        onClick={() => {
+          setIsOpen(false);
+          void navigate(`/prestamos/${loanCode}`);
+        }}
+      >
+        Ver detalles
+      </CustomButton>
+      <CustomButton
+        onClick={() => {
+          setIsOpen(false);
+        }}
+      >
+        Cerrar
+      </CustomButton>
+    </HStack>
+  )
+}
