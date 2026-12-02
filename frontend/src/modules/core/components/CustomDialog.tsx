@@ -17,7 +17,7 @@ export function CustomDialog({
   customFooter,
 }: CustomDialogProps) {
   return (
-    <Dialog.Root open={isOpen} onOpenChange={(e) => setIsOpen(e.open)} modal >
+    <Dialog.Root open={isOpen} onOpenChange={(e) => setIsOpen(e.open)} modal>
       <Portal>
         <Dialog.Backdrop />
         <Dialog.Positioner>

@@ -1,6 +1,18 @@
-import { CustomButton, CustomDialog, TextSecondary } from "@/modules/core/components";
+import {
+  CustomButton,
+  CustomDialog,
+  TextSecondary,
+} from "@/modules/core/components";
 import type { LoanResponse } from "../types";
-import { Box, Text, VStack, QrCode, Spinner, Heading, HStack } from "@chakra-ui/react";
+import {
+  Box,
+  Text,
+  VStack,
+  QrCode,
+  Spinner,
+  Heading,
+  HStack,
+} from "@chakra-ui/react";
 import { LOAN_QR_URL } from "../routes";
 import { useNavigate } from "react-router-dom";
 
@@ -85,7 +97,13 @@ const QRCode = ({ loanCode }: QRCodeProps) => {
   );
 };
 
-const Footer = ({ setIsOpen, loanCode }: { setIsOpen: (isOpen: boolean) => void; loanCode: string | undefined }) => {
+const Footer = ({
+  setIsOpen,
+  loanCode,
+}: {
+  setIsOpen: (isOpen: boolean) => void;
+  loanCode: string | undefined;
+}) => {
   const navigate = useNavigate();
   return (
     <HStack>
@@ -105,5 +123,5 @@ const Footer = ({ setIsOpen, loanCode }: { setIsOpen: (isOpen: boolean) => void;
         Cerrar
       </CustomButton>
     </HStack>
-  )
-}
+  );
+};
