@@ -50,6 +50,8 @@ import { CategoriesPage } from "@/modules/categories/pages";
 
 import { SectionsPage } from "@/modules/sections/pages";
 
+import { LoanPage } from "@/modules/loans/pages";
+
 import { type Role, MANAGEMENT_ROLES } from "./modules/users/types";
 
 const queryClient = new QueryClient();
@@ -111,6 +113,8 @@ export default function App() {
                 path="/catalogo/videojuegos/:videoGameId"
                 element={<VideoGamePage />}
               />
+              {/* PRÉSTAMOS */}
+              <Route path="/prestamos/:loanCode" element={<LoanPage />} />
               {/* PERFIL */}
               <Route path="/perfil" element={<ProfilePage />} />
               <Route path="/perfil/editar" element={<EditProfilePage />} />
