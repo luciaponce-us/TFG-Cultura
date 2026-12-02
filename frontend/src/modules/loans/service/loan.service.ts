@@ -20,3 +20,15 @@ export async function createLoan(
 
   return handleResponse<LoanResponse>(res);
 }
+
+export async function fetchLoanByCode(
+  token: string,
+  loanCode: string,
+): Promise<LoanResponse> {
+  const res = await fetchWithTimeout(LOAN_ROUTES.BY_CODE(loanCode), {
+    method: "GET",
+    headers: authHeaders(token),
+  });
+
+  return handleResponse<LoanResponse>(res);
+}
