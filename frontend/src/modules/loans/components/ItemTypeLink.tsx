@@ -31,5 +31,5 @@ const ITEM_TYPE_LINKS: Record<
 };
 
 export function ItemTypeLink({ itemType }: { itemType: LoanItemType }) {
-  return <SocialLink {...ITEM_TYPE_LINKS[itemType]} isExternal={false} />;
+  return <SocialLink {...ITEM_TYPE_LINKS[itemType]} isExternal={false} fontSize="sm" />;
 }
