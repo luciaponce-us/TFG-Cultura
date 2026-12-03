@@ -1,4 +1,5 @@
-import { Link, Text } from "@chakra-ui/react";
+import { Link as ChakraLink, Text } from "@chakra-ui/react";
+import { Link as RouterLink } from "react-router-dom";
 
 type Props = {
   label: string;
@@ -6,6 +7,7 @@ type Props = {
   icon: React.ComponentType<{ size?: number }>;
   color?: string;
   fontSize?: string;
+  isExternal?: boolean;
 };
 
 export const SocialLink = ({
@@ -14,6 +16,7 @@ export const SocialLink = ({
   icon: Icon,
   color = "principal",
   fontSize = "md",
+  isExternal = true,
 }: Props) => {
   const getColor = (color: string): { default: string; hover: string } => {
     switch (color) {
@@ -52,20 +55,36 @@ export const SocialLink = ({
     }
   };
 
+  const content = (
+    <>
+      <Icon size={getIconSize(fontSize)} />
+      <Text fontSize={fontSize}>{label}</Text>
+    </>
+  );
+  const linkProps = {
+    display: "flex",
+    alignItems: "center",
+    gap: getGapSize(fontSize),
+    color: getColor(color).default,
+    _hover: { color: getColor(color).hover },
+  };
+
+  if (!isExternal) {
+    return (
+      <ChakraLink asChild {...linkProps}>
+        <RouterLink to={href}>{content}</RouterLink>
+      </ChakraLink>
+    );
+  }
+
   return (
-    <Link
-      key={label}
+    <ChakraLink
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      display="flex"
-      alignItems="center"
-      gap={getGapSize(fontSize)}
-      color={getColor(color).default}
-      _hover={{ color: getColor(color).hover }}
+      {...linkProps}
     >
-      <Icon size={getIconSize(fontSize)} />
-      <Text fontSize={fontSize}>{label}</Text>
-    </Link>
+      {content}
+    </ChakraLink>
   );
 };

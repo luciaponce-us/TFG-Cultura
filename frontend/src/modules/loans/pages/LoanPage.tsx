@@ -2,7 +2,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { useLoanByCode } from "../hooks/useLoanByCode";
 import { useItem } from "@/modules/catalog/hooks/useItem";
 import { Flex, Heading, HStack, VStack, Text, Table, Spinner } from "@chakra-ui/react";
-import { LoanQR } from "../components/LoanQR";
+import { ItemTypeLink, LoanQR, LoanStatusTag } from "../components";
 import { ItemImage } from "@/modules/catalog/components/ItemImage";
 import { type LoanResponse } from "../types";
 import { toItemType } from "../utils/parsers";
@@ -70,9 +70,7 @@ export function LoanPage() {
       <HStack justify="space-between" align="flex-start" w="100%" gap={6}>
         <VStack justify="flex-start" align="flex-start" gap={4} w="100%">
           <Heading>Préstamo {item && `de ${item.name}`}</Heading>
-          <Text fontSize="md" color="gray.600">
-            {loan.status}
-          </Text>
+          <LoanStatusTag loanStatus={loan.status} />
           <HStack justify="flex-start" align="flex-start" gap={4} w="100%">
             <Flex maxW="200px">
               {item ? (
@@ -92,9 +90,9 @@ export function LoanPage() {
                   gap={2}
                   w="100%"
                 >
-                  <HStack>
-                    <Text fontWeight="bold">Nombre:</Text>
-                    <Text>{item.name}</Text>
+                <HStack>
+                    <Text fontWeight="bold">Tipo:</Text>
+                    <ItemTypeLink itemType={loan.itemType} />
                   </HStack>
                   <HStack
                     justify="flex-start"
@@ -105,10 +103,7 @@ export function LoanPage() {
                     <Text fontWeight="bold">Descripción:</Text>
                     <ItemDescription description={item?.description || "N/A"} />
                   </HStack>
-                  <HStack>
-                    <Text fontWeight="bold">Tipo:</Text>
-                    <Text>{loan.itemType}</Text>
-                  </HStack>
+                  
                   <CustomButton
                     onClick={() =>
                       void navigate(
