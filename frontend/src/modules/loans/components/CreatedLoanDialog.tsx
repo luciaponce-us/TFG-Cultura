@@ -60,7 +60,7 @@ export function CreatedLoanDialog({
       {!loan && (
         <VStack>
           <Spinner size="xl" color="principal.500" />
-          <Text>Tu préstamo está siendo procesado.</Text>
+          <Text>Tu préstamo está siendo procesado...</Text>
         </VStack>
       )}
     </CustomDialog>
@@ -77,12 +77,13 @@ const Footer = ({
   const navigate = useNavigate();
   return (
     <HStack>
-      <CustomButton
-        onClick={() => {
-          setIsOpen(false);
-          void navigate(`/prestamos/${loanCode}`);
-        }}
-      >
+        <CustomButton
+          onClick={() => {
+            setIsOpen(false);
+            void navigate(`/prestamos/${loanCode}`);
+          }}
+          disabled={!loanCode}
+        >
         Ver detalles
       </CustomButton>
       <CustomButton

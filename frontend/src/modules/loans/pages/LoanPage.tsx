@@ -1,31 +1,26 @@
 import { useNavigate, useParams } from "react-router-dom";
 import { useLoanByCode } from "../hooks/useLoanByCode";
 import { useItem } from "@/modules/catalog/hooks/useItem";
-import { Flex, Heading, HStack, VStack, Text, Table } from "@chakra-ui/react";
+import { Flex, Heading, HStack, VStack, Text, Table, Spinner } from "@chakra-ui/react";
 import { LoanQR } from "../components/LoanQR";
 import { ItemImage } from "@/modules/catalog/components/ItemImage";
-import type { Item } from "@/modules/catalog/types";
-import { toItemType, type LoanResponse } from "../types";
-import { ItemDescription } from "@/modules/catalog/components";
-import { CustomButton } from "@/modules/core/components";
+import { type LoanResponse } from "../types";
+import { toItemType } from "../utils/parsers";
+import { ItemDescription, ItemImagePlaceholder } from "@/modules/catalog/components";
+import { CustomButton, TextSecondary } from "@/modules/core/components";
 import { parseDate } from "@/modules/core/utils/utils";
 
 export function LoanPage() {
   const { loanCode } = useParams<{ loanCode: string }>();
-  const { data: loan, isLoading, isError } = useLoanByCode(loanCode);
-  const { data: item, isLoading: isItemLoading } = useItem(
+  const { data: loan, isLoading, isError: loanFetchError } = useLoanByCode(loanCode);
+  const { data: item, isLoading: isItemLoading, isError: itemFetchError } = useItem(
     loan?.itemId,
     loan?.itemType,
   );
   const navigate = useNavigate();
-
-  if (isLoading || isItemLoading) {
-    return <div>Loading...</div>;
-  }
-
-  if (isError || !loan) {
-    return <div>Error loading loan details.</div>;
-  }
+  const loading = isLoading || isItemLoading;
+  const isLoanError = loanFetchError || (loan === undefined && !isLoading);
+  const isItemError = itemFetchError || (item === undefined && !isItemLoading);
 
   return (
     <Flex
@@ -41,7 +36,37 @@ export function LoanPage() {
       gap={6}
       direction="column"
       maxW="520px"
+      minH="400px"
     >
+
+      {loading && (
+        <VStack gap={8} w="100%" h="100%" justify="center" align="center" flex={1}>
+          <VStack gap={4}>
+          <Spinner size="xl" color="principal.500" />
+          <TextSecondary>Cargando información del préstamo...</TextSecondary>
+          </VStack>
+          <CustomButton onClick={() => void navigate(-1)}>
+            Volver atrás
+          </CustomButton>
+        </VStack>
+      )}
+      {isLoanError && (
+        <VStack gap={8} w="100%" h="100%" justify="center" align="center" flex={1}>
+          <VStack gap={1}>
+          <Text color="rojo.500" fontWeight="bold">
+            Ha ocurrido un error al cargar la información del préstamo.
+          </Text>
+          <Text color="rojo.500" fontWeight="bold">
+            Inténtalo de nuevo más tarde.
+          </Text>
+          </VStack>
+          <CustomButton onClick={() => void navigate(-1)}>
+            Volver atrás
+          </CustomButton>
+        </VStack>
+      )}
+      {!loading && !isLoanError && loan && (
+        <>
       <HStack justify="space-between" align="flex-start" w="100%" gap={6}>
         <VStack justify="flex-start" align="flex-start" gap={4} w="100%">
           <Heading>Préstamo {item && `de ${item.name}`}</Heading>
@@ -50,7 +75,11 @@ export function LoanPage() {
           </Text>
           <HStack justify="flex-start" align="flex-start" gap={4} w="100%">
             <Flex maxW="200px">
-              <ItemImage item={item as Item} type={toItemType(loan.itemType)} />
+              {item ? (
+                <ItemImage item={item} type={toItemType(loan.itemType)} />
+              ) : (
+                <ItemImagePlaceholder type={toItemType(loan.itemType)} />
+              )}
             </Flex>
             <VStack justify="flex-start" align="flex-start" gap={2} w="100%">
               <Heading as="h2" size="lg">
@@ -91,6 +120,14 @@ export function LoanPage() {
                   </CustomButton>
                 </VStack>
               )}
+
+              {isItemError && (
+                <VStack gap={1}>
+                  <Text color="rojo.500" fontWeight="bold">
+                    Ha ocurrido un error al cargar la información del ítem.
+                  </Text>
+                  </VStack>
+              )}
             </VStack>
           </HStack>
         </VStack>
@@ -107,6 +144,8 @@ export function LoanPage() {
         </Heading>
         <DatesTable loan={loan} />
       </VStack>
+      </>
+      )}
     </Flex>
   );
 }

@@ -19,3 +19,6 @@ export { ItemDescription } from "./ItemDescription";
 export { MoreItemsFromSaga } from "./MoreItemsFromSaga";
 export { ItemTrailer } from "./ItemTrailer";
 export { RolGamesGrid } from "./RolGamesList";
+
+export { ItemImage } from "./ItemImage";
+export { ItemImagePlaceholder } from "./ItemImagePlaceholder";
