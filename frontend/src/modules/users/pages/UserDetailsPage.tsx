@@ -33,7 +33,7 @@ export function UserDetailsPage() {
   const { token, user: currentUser } = useAuth();
   const currentUserRole: Role = currentUser?.role ?? "SOCIO";
 
-  const { data: user, isLoading, isError } = useUser(token, username);
+  const { data: user, isLoading, isError } = useUser(username);
   function userHasLowerRole(
     isLoading: boolean,
     user: User | undefined,

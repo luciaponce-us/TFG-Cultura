@@ -3,7 +3,6 @@ import { useNavigate, useParams } from "react-router-dom";
 import { useEffect } from "react";
 import { IconArrowNarrowLeft } from "@tabler/icons-react";
 
-import { useAuth } from "@/modules/core/context/useAuth";
 import {
   CustomButton,
   TextSecondary,
@@ -15,14 +14,13 @@ import { EditUserForm } from "../components";
 
 export function EditUserPage() {
   const { username } = useParams();
-  const { token } = useAuth();
   const navigate = useNavigate();
 
   const {
     data: user,
     isLoading: loadingForm,
     error,
-  } = useUser(token, username);
+  } = useUser(username);
 
   useEffect(() => {
     if (error) {
