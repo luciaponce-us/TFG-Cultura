@@ -20,6 +20,7 @@ import {
 } from "@/modules/catalog/components";
 import { CustomButton, TextSecondary } from "@/modules/core/components";
 import { parseDate } from "@/modules/core/utils/utils";
+import type { RolGame } from "@/modules/catalog/types/rolgame";
 
 export function LoanPage() {
   const { loanCode } = useParams<{ loanCode: string }>();
@@ -143,7 +144,9 @@ export function LoanPage() {
                       <CustomButton
                         onClick={() =>
                           void navigate(
-                            `/catalogo/${loan.itemType.toLowerCase()}/${loan.itemId}`,
+                            loan.itemType == "ROLGAME"
+                              ? `/catalogo/rol/${(item as RolGame).saga.id}`
+                              : `/catalogo/${loan.itemType.toLowerCase()}/${loan.itemId}`,
                           )
                         }
                       >
