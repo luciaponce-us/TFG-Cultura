@@ -94,12 +94,7 @@ export function LoanPage() {
       {!loading && !isLoanError && loan && (
         <>
           <VStack justify="flex-start" align="flex-start" gap={4} w="100%">
-            <HStack
-              justify="space-between"
-              align="stretch"
-              w="100%"
-              gap={6}
-            >
+            <HStack justify="space-between" align="stretch" w="100%" gap={6}>
               <VStack
                 justify="space-between"
                 align="flex-start"
@@ -137,12 +132,7 @@ export function LoanPage() {
                 <LoanQR loanCode={loan.code} size="md" />
               </VStack>
             </HStack>
-            <HStack
-              justify="flex-start"
-              align="flex-start"
-              gap={4}
-              w="100%"
-            >
+            <HStack justify="flex-start" align="flex-start" gap={4} w="100%">
               <Flex maxW="200px">
                 {item ? (
                   <ItemImage item={item} type={toItemType(loan.itemType)} />
@@ -150,12 +140,7 @@ export function LoanPage() {
                   <ItemImagePlaceholder type={toItemType(loan.itemType)} />
                 )}
               </Flex>
-              <VStack
-                justify="flex-start"
-                align="flex-start"
-                gap={6}
-                w="100%"
-              >
+              <VStack justify="flex-start" align="flex-start" gap={6} w="100%">
                 <ItemInfo item={item} loan={loan} />
               </VStack>
 

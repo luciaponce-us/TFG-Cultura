@@ -1,7 +1,7 @@
 // Containers
 
-import type { FlexProps, GridProps } from "@chakra-ui/react"
-import type { CSSProperties } from "react"
+import type { FlexProps, GridProps } from "@chakra-ui/react";
+import type { CSSProperties } from "react";
 
 export const mainContainerStyles: FlexProps = {
   bg: "background.50",
@@ -14,17 +14,17 @@ export const mainContainerStyles: FlexProps = {
   minW: { base: "100%", md: "800px" },
   h: "fit-content",
   gap: 6,
-  direction: "column"
-}
+  direction: "column",
+};
 
 export const gridIconStyle: CSSProperties = {
-minWidth: "60px",
-    minHeight: "60px",
-    width: "80%",
-    height: "80%",
-    padding: "10px",
-    strokeWidth: "1.5",
-}
+  minWidth: "60px",
+  minHeight: "60px",
+  width: "80%",
+  height: "80%",
+  padding: "10px",
+  strokeWidth: "1.5",
+};
 
 export const gridStyles: GridProps = {
   templateColumns: {

@@ -1,5 +1,9 @@
 import { CustomGridItem } from "@/modules/core/components";
-import { gridIconStyle, gridStyles, mainContainerStyles } from "@/styles/styles";
+import {
+  gridIconStyle,
+  gridStyles,
+  mainContainerStyles,
+} from "@/styles/styles";
 import { Flex, Grid, Heading } from "@chakra-ui/react";
 import {
   IconBook,
@@ -11,9 +15,7 @@ import {
   IconMovie,
 } from "@tabler/icons-react";
 
-
 export function CatalogPage() {
-
   const catalogItems = [
     {
       icon: <IconBooks style={gridIconStyle} />,
@@ -53,19 +55,16 @@ export function CatalogPage() {
   ];
 
   return (
-    <Flex
-      {...mainContainerStyles}
-      maxW="1000px"
-    >
+    <Flex {...mainContainerStyles} maxW="1000px">
       <Heading as="h1" textAlign="center">
         Catálogo
       </Heading>
       <Grid {...gridStyles}>
         {catalogItems.map((item, index) => (
           <CustomGridItem
-          gridItem={item}
-          index={index}
-          itemCount={catalogItems.length}
+            gridItem={item}
+            index={index}
+            itemCount={catalogItems.length}
           />
         ))}
       </Grid>

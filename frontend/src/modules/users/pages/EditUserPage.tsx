@@ -16,11 +16,7 @@ export function EditUserPage() {
   const { username } = useParams();
   const navigate = useNavigate();
 
-  const {
-    data: user,
-    isLoading: loadingForm,
-    error,
-  } = useUser(username);
+  const { data: user, isLoading: loadingForm, error } = useUser(username);
 
   useEffect(() => {
     if (error) {

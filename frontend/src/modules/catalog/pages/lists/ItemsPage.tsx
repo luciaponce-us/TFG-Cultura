@@ -160,7 +160,7 @@ export function ItemsPage<T extends Item | RolSaga>({
         </SideBar>
       )}
       <Flex
-      {...mainContainerStyles}
+        {...mainContainerStyles}
         p={{ base: 4, md: 6 }}
         align="center"
         maxW="800px"
