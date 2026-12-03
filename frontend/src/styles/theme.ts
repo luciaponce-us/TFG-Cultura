@@ -51,6 +51,8 @@ export const system = createSystem(defaultConfig, {
 
         background: {
           50: { value: COLORS.BACKGROUND },
+          100: { value: "#F3F4F6" },
+          200: { value: "#E5E7EB" },
         },
 
         border: {
