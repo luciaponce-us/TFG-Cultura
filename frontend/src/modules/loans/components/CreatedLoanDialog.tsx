@@ -77,13 +77,13 @@ const Footer = ({
   const navigate = useNavigate();
   return (
     <HStack>
-        <CustomButton
-          onClick={() => {
-            setIsOpen(false);
-            void navigate(`/prestamos/${loanCode}`);
-          }}
-          disabled={!loanCode}
-        >
+      <CustomButton
+        onClick={() => {
+          setIsOpen(false);
+          void navigate(`/prestamos/${loanCode}`);
+        }}
+        disabled={!loanCode}
+      >
         Ver detalles
       </CustomButton>
       <CustomButton

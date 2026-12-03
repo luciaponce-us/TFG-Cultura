@@ -1,4 +1,3 @@
-
 export const LOAN_STATUSES = [
   "REQUESTED",
   "CANCELLED",

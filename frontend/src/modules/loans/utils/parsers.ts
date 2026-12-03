@@ -20,23 +20,26 @@ export function toItemType(loanItemType: LoanItemType): ItemType {
 }
 
 export function parseLoanStatus(status: LoanStatus): string {
-    switch (status) {
-        case "REQUESTED":
-            return "SOLICITADO";
-        case "CANCELLED":
-            return "CANCELADO";
-        case "ACTIVE":
-            return "ACTIVO";
-        case "REJECTED":
-            return "RECHAZADO";
-        case "OVERDUE":
-            return "ATRASADO";
-        case "RETURNED":
-            return "DEVUELTO";
-    }
+  switch (status) {
+    case "REQUESTED":
+      return "SOLICITADO";
+    case "CANCELLED":
+      return "CANCELADO";
+    case "ACTIVE":
+      return "ACTIVO";
+    case "REJECTED":
+      return "RECHAZADO";
+    case "OVERDUE":
+      return "ATRASADO";
+    case "RETURNED":
+      return "DEVUELTO";
+  }
 }
 
-export function parseLoanStatusTag(status: LoanStatus): {label: string, color: string} {
+export function parseLoanStatusTag(status: LoanStatus): {
+  label: string;
+  color: string;
+} {
   let color = "";
   switch (status) {
     case "REQUESTED":
@@ -58,5 +61,5 @@ export function parseLoanStatusTag(status: LoanStatus): {label: string, color: s
       color = COLORS.PRINCIPAL;
       break;
   }
-  return {label: parseLoanStatus(status), color: color};
+  return { label: parseLoanStatus(status), color: color };
 }
