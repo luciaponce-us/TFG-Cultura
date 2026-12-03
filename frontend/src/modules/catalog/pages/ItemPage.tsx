@@ -23,6 +23,7 @@ import {
 } from "../types";
 import { ItemImage } from "../components/ItemImage";
 import { CreateLoanButton } from "@/modules/loans/components/CreateLoanButton";
+import { mainContainerStyles } from "@/styles/styles";
 
 interface ItemPageProps<T extends Item> {
   item: T | undefined;
@@ -184,19 +185,7 @@ export function ItemPage<T extends Item>({
           />
         )}
 
-        <Flex
-          bg="background"
-          borderRadius="xl"
-          boxShadow="lg"
-          p={6}
-          align="stretch"
-          justify="flex-start"
-          w="100%"
-          minW={{ base: "100%", md: "800px" }}
-          h="fit-content"
-          gap={6}
-          direction="column"
-        >
+        <Flex {...mainContainerStyles}>
           <Link onClick={() => window.history.back()} color="principal.800">
             🡰 Volver atrás
           </Link>
