@@ -116,7 +116,11 @@ export function RolGameCard({ rolgame }: { rolgame: RolGame }) {
               </VStack>
               <HStack justifyContent="space-between" w="100%">
                 <RolGameTypeTag rolgameType={rolgame.type} />
-                <CreateLoanButton itemId={rolgame.id} itemType="ROLGAME" loanAvailable={rolgame.loanAvailable} />
+                <CreateLoanButton
+                  itemId={rolgame.id}
+                  itemType="ROLGAME"
+                  loanAvailable={rolgame.loanAvailable}
+                />
               </HStack>
             </VStack>
           </VStack>
