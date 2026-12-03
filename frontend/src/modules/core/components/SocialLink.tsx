@@ -1,4 +1,4 @@
-import { Link as ChakraLink, Text } from "@chakra-ui/react";
+import { Link as ChakraLink, HStack, Text } from "@chakra-ui/react";
 import { Link as RouterLink } from "react-router-dom";
 
 type Props = {
@@ -56,10 +56,12 @@ export const SocialLink = ({
   };
 
   const content = (
-    <>
+    <HStack align="center" gap={getGapSize(fontSize)}>
       <Icon size={getIconSize(fontSize)} />
-      <Text fontSize={fontSize}>{label}</Text>
-    </>
+      <Text fontSize={fontSize} h="100%">
+        {label}
+      </Text>
+    </HStack>
   );
   const linkProps = {
     display: "flex",
