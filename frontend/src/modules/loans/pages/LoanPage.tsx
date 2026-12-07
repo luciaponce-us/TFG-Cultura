@@ -137,9 +137,15 @@ export function LoanPage() {
 
 function LoanStatus({ loan }: { loan: LoanResponse }) {
   const [newStatus, setNewStatus] = useState<LoanStatus>();
-  const { mutateAsync: updateLoanStatus, isPending } = useUpdateLoanStatus(loan.code, newStatus);
+  const { mutateAsync: updateLoanStatus, isPending } = useUpdateLoanStatus(
+    loan.code,
+    newStatus,
+  );
   const { isAdmin } = useAuth();
-  const admissibleStatuses = getAdmisibleStatusesForUpdate(loan.status, isAdmin);
+  const admissibleStatuses = getAdmisibleStatusesForUpdate(
+    loan.status,
+    isAdmin,
+  );
   const isReturnLate =
     loan.dueDate !== null &&
     loan.returnDate !== null &&
@@ -164,10 +170,10 @@ function LoanStatus({ loan }: { loan: LoanResponse }) {
             <CustomButton
               key={status.value}
               onClick={() => {
-                setNewStatus(status.value)
+                setNewStatus(status.value);
                 void updateLoanStatus().then(() => {
                   setNewStatus(undefined);
-                })
+                });
               }}
               loading={isPending}
               color={status.color}

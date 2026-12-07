@@ -7,7 +7,7 @@ import type { LoanStatus } from "../types";
 
 export function useUpdateLoanStatus(
   loanCode: string | undefined,
-newStatus: LoanStatus | undefined,
+  newStatus: LoanStatus | undefined,
 ) {
   const { token } = useAuth();
   const queryClient = useQueryClient();
@@ -26,8 +26,7 @@ newStatus: LoanStatus | undefined,
       if (!token) {
         toaster.create({
           title: "Inicia sesión para actualizar préstamos",
-          description:
-            "Necesitas iniciar sesión para actualizar un préstamo.",
+          description: "Necesitas iniciar sesión para actualizar un préstamo.",
           type: "error",
         });
         return;
@@ -54,7 +53,9 @@ newStatus: LoanStatus | undefined,
     },
     onError: (error) => {
       console.error("Error al actualizar préstamo:", error);
-      const message = isApiError(error) ? error.message : "Ocurrió un error inesperado al actualizar el préstamo. Por favor, inténtalo de nuevo más tarde.";
+      const message = isApiError(error)
+        ? error.message
+        : "Ocurrió un error inesperado al actualizar el préstamo. Por favor, inténtalo de nuevo más tarde.";
 
       toaster.create({
         title: "Error al actualizar préstamo",
