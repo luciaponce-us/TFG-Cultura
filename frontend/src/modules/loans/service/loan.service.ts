@@ -5,7 +5,7 @@ import {
   jsonHeaders,
   removeEmptyFields,
 } from "@/modules/core/utils/utils";
-import type { LoanCreateRequest, LoanResponse } from "../types";
+import type { LoanCreateRequest, LoanResponse, LoanStatus } from "../types";
 import { LOAN_ROUTES } from "../routes";
 
 export async function createLoan(
@@ -30,5 +30,18 @@ export async function fetchLoanByCode(
     headers: authHeaders(token),
   });
 
+  return handleResponse<LoanResponse>(res);
+}
+
+export async function updateLoanStatus(
+  token: string,
+  loanCode: string,
+  newStatus: LoanStatus,
+): Promise<LoanResponse> {
+  const res = await fetchWithTimeout(LOAN_ROUTES.UPDATE_STATUS(loanCode), {
+    method: "PUT",
+    headers: { ...authHeaders(token), ...jsonHeaders },
+    body: JSON.stringify(newStatus),
+  });
   return handleResponse<LoanResponse>(res);
 }

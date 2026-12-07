@@ -34,10 +34,11 @@ import { useUser } from "@/modules/users/hooks";
 import { mainContainerStyles, pulsableAreaStyle } from "@/styles/styles";
 
 import { ItemTypeLink, LoanQR, LoanStatusTag } from "../components";
-import { useLoanByCode } from "../hooks";
-import { getAdmisibleStatusesForUpdateByAdmin } from "../utils/status";
+import { useLoanByCode, useUpdateLoanStatus } from "../hooks";
+import { getAdmisibleStatusesForUpdate } from "../utils/status";
 import { toItemType } from "../utils/parsers";
 import type { LoanStatus, LoanResponse } from "../types";
+import { useState } from "react";
 
 export function LoanPage() {
   const { loanCode } = useParams<{ loanCode: string }>();
@@ -135,7 +136,10 @@ export function LoanPage() {
 }
 
 function LoanStatus({ loan }: { loan: LoanResponse }) {
-  const admissibleStatuses = getAdmisibleStatusesForUpdateByAdmin(loan.status);
+  const [newStatus, setNewStatus] = useState<LoanStatus>();
+  const { mutateAsync: updateLoanStatus, isPending } = useUpdateLoanStatus(loan.code, newStatus);
+  const { isAdmin } = useAuth();
+  const admissibleStatuses = getAdmisibleStatusesForUpdate(loan.status, isAdmin);
   const isReturnLate =
     loan.dueDate !== null &&
     loan.returnDate !== null &&
@@ -159,9 +163,13 @@ function LoanStatus({ loan }: { loan: LoanResponse }) {
           {admissibleStatuses.map((status) => (
             <CustomButton
               key={status.value}
-              onClick={() =>
-                console.log(`Cambiar estado del préstamo a ${status.value}`)
-              }
+              onClick={() => {
+                setNewStatus(status.value)
+                void updateLoanStatus().then(() => {
+                  setNewStatus(undefined);
+                })
+              }}
+              loading={isPending}
               color={status.color}
             >
               {status.label}
