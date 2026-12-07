@@ -166,7 +166,10 @@ export function getPlaceholder(itemType: ItemType): string {
   }
 }
 
-export function getItemUrl(item: Book | BoardGame | Movie | RolGame | Series | VideoGame | undefined, itemType: ItemType): string {
+export function getItemUrl(
+  item: Book | BoardGame | Movie | RolGame | Series | VideoGame | undefined,
+  itemType: ItemType,
+): string {
   if (!item) return "";
   switch (itemType) {
     case ITEM_TYPES.BOARD_GAME:
