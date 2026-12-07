@@ -63,3 +63,18 @@ export function parseLoanStatusTag(status: LoanStatus): {
   }
   return { label: parseLoanStatus(status), color: color };
 }
+
+export function statusToVerb(status: LoanStatus): string {
+  switch (status) {
+    case "CANCELLED":
+      return "Cancelar";
+    case "ACTIVE":
+      return "Aceptar";
+    case "REJECTED":
+      return "Rechazar";
+    case "RETURNED":
+      return "Marcar como devuelto";
+    default:
+      return "";
+  }
+}

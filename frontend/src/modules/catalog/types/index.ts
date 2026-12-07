@@ -1,6 +1,12 @@
 import type { Category } from "@/modules/categories/types";
 import type { LoanItemType } from "@/modules/loans/types";
 import type { SectionReference } from "@/modules/sections/types";
+import type { VideoGame } from "./videogame";
+import type { Series } from "./series";
+import type { RolGame } from "./rolgame";
+import type { Movie } from "./movie";
+import type { BoardGame } from "./boardgame";
+import type { Book } from "./book";
 
 export interface FiltersGetAllItems {
   nameContains?: string;
@@ -163,3 +169,5 @@ export function getItemTypeUrl(type: ItemType): string {
       return "rol";
   }
 }
+
+export type AnyItem = Book | BoardGame | Movie | RolGame | Series | VideoGame;

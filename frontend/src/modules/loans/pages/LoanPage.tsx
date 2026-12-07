@@ -1,34 +1,43 @@
-import { useNavigate, useParams } from "react-router-dom";
-import { useLoanByCode } from "../hooks/useLoanByCode";
-import { useItem } from "@/modules/catalog/hooks/useItem";
 import {
   Flex,
   Heading,
   HStack,
-  VStack,
-  Text,
-  Table,
+  Separator,
   Spinner,
+  Table,
+  Text,
+  VStack,
 } from "@chakra-ui/react";
-import { ItemTypeLink, LoanQR, LoanStatusTag } from "../components";
-import { ItemImage } from "@/modules/catalog/components/ItemImage";
-import { type LoanResponse } from "../types";
-import { toItemType } from "../utils/parsers";
+import { IconMail, IconPhone } from "@tabler/icons-react";
+import { useNavigate, useParams } from "react-router-dom";
+
 import {
-  ItemDescription,
+  ItemImage,
   ItemImagePlaceholder,
+  ItemDescription,
 } from "@/modules/catalog/components";
-import { CustomButton, TextSecondary } from "@/modules/core/components";
-import { parseDate } from "@/modules/core/utils/utils";
-import type { RolGame } from "@/modules/catalog/types/rolgame";
-import { useUser } from "@/modules/users/hooks/useUser";
+import { useItem } from "@/modules/catalog/hooks";
+import { getItemUrl } from "@/modules/catalog/utils/item.utils";
+import type { AnyItem } from "@/modules/catalog/types";
+
 import { useAuth } from "@/modules/core/context/useAuth";
-import type { Book } from "@/modules/catalog/types/book";
-import type { BoardGame } from "@/modules/catalog/types/boardgame";
-import type { Movie } from "@/modules/catalog/types/movie";
-import type { Series } from "@/modules/catalog/types/series";
-import type { VideoGame } from "@/modules/catalog/types/videogame";
-import { mainContainerStyles } from "@/styles/styles";
+import {
+  CustomAvatar,
+  CustomButton,
+  TextSecondary,
+} from "@/modules/core/components";
+import { parseDate } from "@/modules/core/utils/utils";
+
+import { parseRole } from "@/modules/users/utils";
+import { useUser } from "@/modules/users/hooks";
+
+import { mainContainerStyles, pulsableAreaStyle } from "@/styles/styles";
+
+import { ItemTypeLink, LoanQR, LoanStatusTag } from "../components";
+import { useLoanByCode } from "../hooks";
+import { getAdmisibleStatusesForUpdateByAdmin } from "../utils/status";
+import { toItemType } from "../utils/parsers";
+import type { LoanStatus, LoanResponse } from "../types";
 
 export function LoanPage() {
   const { loanCode } = useParams<{ loanCode: string }>();
@@ -48,6 +57,7 @@ export function LoanPage() {
   const loading = isLoading || isItemLoading;
   const isLoanError = loanFetchError || (loan === undefined && !isLoading);
   const isItemError = itemFetchError || (item === undefined && !isItemLoading);
+  const { isAdmin } = useAuth();
 
   return (
     <Flex {...mainContainerStyles} maxW="520px" minH="400px">
@@ -102,63 +112,21 @@ export function LoanPage() {
                 flex={1}
               >
                 <Heading>Préstamo #{loan.code}</Heading>
-                <VStack
-                  justify="flex-start"
-                  align="flex-start"
-                  gap={4}
-                  w="100%"
-                >
-                  <Heading as="h2" size="lg">
-                    Estado del préstamo
-                  </Heading>
-                  <HStack justify="space-between" align="center" w="100%">
-                    <LoanStatusTag loanStatus={loan.status} />
-                    {loan.status !== "RETURNED" && (
-                      <CustomButton
-                        onClick={() =>
-                          console.log("Cambiar estado del préstamo")
-                        }
-                      >
-                        Cambiar estado del préstamo
-                      </CustomButton>
-                    )}
-                  </HStack>
-                </VStack>
+                <Separator variant="solid" color="principal.800" w="100%" />
+                <LoanStatus loan={loan} />
               </VStack>
-              <VStack>
-                <Heading as="h2" size="lg">
-                  Código QR
-                </Heading>
-                <LoanQR loanCode={loan.code} size="md" />
-              </VStack>
+              <LoanQR loanCode={loan.code} size="md" />
             </HStack>
-            <HStack justify="flex-start" align="flex-start" gap={4} w="100%">
-              <Flex maxW="200px">
-                {item ? (
-                  <ItemImage item={item} type={toItemType(loan.itemType)} />
-                ) : (
-                  <ItemImagePlaceholder type={toItemType(loan.itemType)} />
-                )}
-              </Flex>
-              <VStack justify="flex-start" align="flex-start" gap={6} w="100%">
-                <ItemInfo item={item} loan={loan} />
-              </VStack>
-
-              {isItemError && (
-                <VStack gap={1}>
-                  <Text color="rojo.500" fontWeight="bold">
-                    Ha ocurrido un error al cargar la información del ítem.
-                  </Text>
-                </VStack>
-              )}
-            </HStack>
-            <UserInfo username={loan.username} />
-            <VStack maxW="100%" direction="column" gap={4}>
-              <Heading as="h2" size="lg">
-                Fechas del préstamo
-              </Heading>
-              <DatesTable loan={loan} />
-            </VStack>
+            <Separator variant="solid" color="principal.800" w="100%" />
+            <LoanItem loan={loan} item={item} isItemError={isItemError} />
+            {isAdmin && (
+              <>
+                <Separator variant="solid" color="principal.800" w="100%" />
+                <UserInfo username={loan.username} />
+              </>
+            )}
+            <Separator variant="solid" color="principal.800" w="100%" />
+            <LoanDates loan={loan} />
           </VStack>
         </>
       )}
@@ -166,37 +134,156 @@ export function LoanPage() {
   );
 }
 
-function DatesTable({ loan }: { loan: LoanResponse }) {
-  const dates = [
+function LoanStatus({ loan }: { loan: LoanResponse }) {
+  const admissibleStatuses = getAdmisibleStatusesForUpdateByAdmin(loan.status);
+  const isReturnLate =
+    loan.dueDate !== null &&
+    loan.returnDate !== null &&
+    new Date(loan.returnDate).getTime() > new Date(loan.dueDate).getTime();
+
+  return (
+    <VStack justify="flex-start" align="flex-start" gap={2} w="100%">
+      <Heading as="h2" size="lg">
+        Estado del préstamo
+      </Heading>
+      <HStack justify="space-between" align="center" w="100%">
+        <HStack gap={2} justify="flex-start" align="center" flexWrap="wrap">
+          <LoanStatusTag loanStatus={loan.status} />
+          {isReturnLate && (
+            <Text color="rojo.500" fontWeight="bold">
+              ⚠️ Con retraso
+            </Text>
+          )}
+        </HStack>
+        <HStack gap={2} justify="flex-end" align="center" flexWrap="wrap">
+          {admissibleStatuses.map((status) => (
+            <CustomButton
+              key={status.value}
+              onClick={() =>
+                console.log(`Cambiar estado del préstamo a ${status.value}`)
+              }
+              color={status.color}
+            >
+              {status.label}
+            </CustomButton>
+          ))}
+        </HStack>
+      </HStack>
+    </VStack>
+  );
+}
+
+function LoanItem({
+  loan,
+  item,
+  isItemError,
+}: {
+  loan: LoanResponse;
+  item: AnyItem | undefined;
+  isItemError: boolean;
+}) {
+  return (
+    <HStack justify="flex-start" align="stretch" gap={4} w="100%">
+      <Flex maxW="200px">
+        {item ? (
+          <ItemImage item={item} type={toItemType(loan.itemType)} />
+        ) : (
+          <ItemImagePlaceholder type={toItemType(loan.itemType)} />
+        )}
+      </Flex>
+      <ItemInfo item={item} loan={loan} />
+
+      {isItemError && (
+        <VStack gap={1}>
+          <Text color="rojo.500" fontWeight="bold">
+            Ha ocurrido un error al cargar la información del ítem.
+          </Text>
+        </VStack>
+      )}
+    </HStack>
+  );
+}
+
+function LoanDates({ loan }: { loan: LoanResponse }) {
+  const { isAdmin } = useAuth();
+  const isReturnLate =
+    loan.dueDate !== null &&
+    loan.returnDate !== null &&
+    new Date(loan.returnDate).getTime() > new Date(loan.dueDate).getTime();
+  const dates: {
+    label: string;
+    value: string | null;
+    color?: "rojo.500";
+  }[] = [
     { label: "Fecha de solicitud", value: loan.requestDate },
     { label: "Fecha de cancelación", value: loan.cancelDate },
     { label: "Fecha de rechazo", value: loan.rejectionDate },
     { label: "Fecha de inicio", value: loan.startDate },
-    { label: "Fecha de devolución", value: loan.dueDate },
-    { label: "Fecha de devolución efectiva", value: loan.returnDate },
+    {
+      label: "Fecha de devolución",
+      value: loan.dueDate,
+      color: loan.status === "OVERDUE" ? "rojo.500" : undefined,
+    },
+    {
+      label: "Fecha de devolución efectiva",
+      value: loan.returnDate,
+      color: isReturnLate ? "rojo.500" : undefined,
+    },
   ];
 
+  function getInterestingDates(status: LoanStatus) {
+    switch (status) {
+      case "REQUESTED":
+        return [dates[0]];
+      case "CANCELLED":
+        return [dates[0], dates[1]];
+      case "REJECTED":
+        return [dates[0], dates[2]];
+      case "ACTIVE":
+        return [dates[3], dates[4]];
+      case "OVERDUE":
+        return [dates[4]];
+      case "RETURNED":
+        return [dates[4], dates[5]];
+      default:
+        return [];
+    }
+  }
+
+  const datesToShow = isAdmin ? dates : getInterestingDates(loan.status);
+
   return (
-    <Table.Root
-      size="sm"
-      variant="outline"
-      borderRadius="md"
-      overflow="hidden"
-      maxW="100%"
-    >
-      <Table.Body>
-        {dates
-          .filter((date) => date.value)
-          .map((date, index) => (
-            <Table.Row key={index}>
-              <Table.Cell bgColor="principal.100" fontWeight="semibold" w="40%">
-                {date.label}
-              </Table.Cell>
-              <Table.Cell>{date.value && parseDate(date.value)}</Table.Cell>
-            </Table.Row>
-          ))}
-      </Table.Body>
-    </Table.Root>
+    <VStack maxW="100%" direction="column" gap={4}>
+      <Heading as="h2" size="lg">
+        Fechas del préstamo
+      </Heading>
+      <Table.Root
+        size="sm"
+        variant="outline"
+        borderRadius="md"
+        overflow="hidden"
+        maxW="100%"
+      >
+        <Table.Body>
+          {datesToShow
+            .filter((date) => date.value)
+            .map((date, index) => (
+              <Table.Row key={index}>
+                <Table.Cell
+                  bgColor="principal.100"
+                  fontWeight="semibold"
+                  w="40%"
+                >
+                  {date.label}
+                </Table.Cell>
+                <Table.Cell color={date.color}>
+                  {date.value && parseDate(date.value)}
+                </Table.Cell>
+              </Table.Row>
+            ))}
+        </Table.Body>
+      </Table.Root>
+    </VStack>
   );
 }
 
@@ -204,40 +291,42 @@ function ItemInfo({
   item,
   loan,
 }: {
-  item: Book | BoardGame | Movie | RolGame | Series | VideoGame | undefined;
+  item: AnyItem | undefined;
   loan: LoanResponse;
 }) {
   const navigate = useNavigate();
+  const itemDetails = [
+    { label: "Tipo", value: <ItemTypeLink itemType={loan.itemType} /> },
+    { label: "Sección", value: <Text>{item?.section?.name}</Text> },
+    {
+      label: "Descripción",
+      value: <ItemDescription description={item?.description || "N/A"} />,
+    },
+  ];
+
   return (
-    <VStack justify="flex-start" align="flex-start" gap={4} w="100%">
+    <VStack gap={4} flex={1} align="flex-start">
       <Heading as="h2" size="lg">
-        Información del ítem
+        Información {item ? `de "${item.name}"` : "del ítem"}
       </Heading>
       {item && (
-        <VStack justify="flex-start" align="flex-start" gap={2} w="100%">
-          <HStack>
-            <Text fontWeight="bold">Tipo:</Text>
-            <ItemTypeLink itemType={loan.itemType} />
-          </HStack>
-          <HStack justify="flex-start" align="flex-start" gap={2} w="100%">
-            <Text fontWeight="bold">Descripción:</Text>
-            <ItemDescription description={item?.description || "N/A"} />
-          </HStack>
-          <HStack justify="flex-start" align="flex-start" gap={2} w="100%">
-            <Text fontWeight="bold">Sección:</Text>
-            <Text>{item.section?.name}</Text>
-          </HStack>
+        <VStack justify="space-between" flex={1} gap={4} w="100%">
+          <VStack gap={2} justify="flex-start" align="flex-start" w="100%">
+            {itemDetails.map((detail, index) => (
+              <HStack key={index} align="flex-start">
+                <Text fontWeight="bold">{detail.label}:</Text>
+                {detail.value}
+              </HStack>
+            ))}
+          </VStack>
 
           <CustomButton
+            alignSelf="flex-end"
             onClick={() =>
-              void navigate(
-                loan.itemType == "ROLGAME"
-                  ? `/catalogo/rol/${(item as RolGame).saga.id}`
-                  : `/catalogo/${loan.itemType.toLowerCase()}/${loan.itemId}`,
-              )
+              void navigate(getItemUrl(item, toItemType(loan.itemType)))
             }
           >
-            Ver más información del ítem
+            Ver más
           </CustomButton>
         </VStack>
       )}
@@ -249,6 +338,11 @@ function UserInfo({ username }: { username: string }) {
   const { data: user, isLoading, isError } = useUser(username);
   const { isAdmin } = useAuth();
   const navigate = useNavigate();
+
+  async function navigateToUser() {
+    window.scrollTo({ top: 0, left: 0 });
+    await navigate(`/admin/usuarios/${username}`);
+  }
 
   if (!isAdmin) return null;
 
@@ -275,29 +369,49 @@ function UserInfo({ username }: { username: string }) {
       )}
 
       {!isLoading && !isError && user && (
-        <VStack gap={4} w="100%" align="flex-start">
-          <VStack gap={2} w="100%" justify="flex-start" align="flex-start">
-            <HStack justify="flex-start" align="flex-start" gap={2} w="100%">
-              <Text fontWeight="bold">Nombre de usuario:</Text>
-              <Text>{user.username}</Text>
-            </HStack>
-            <HStack justify="flex-start" align="flex-start" gap={2} w="100%">
-              <Text fontWeight="bold">Nombre completo:</Text>
-              <Text>
-                {user.name} {user.surname}
-              </Text>
-            </HStack>
-            <HStack justify="flex-start" align="flex-start" gap={2} w="100%">
-              <Text fontWeight="bold">Correo electrónico:</Text>
-              <Text>{user.email}</Text>
+        <HStack
+          gap={4}
+          align="flex-start"
+          {...pulsableAreaStyle}
+          onClick={() => void navigateToUser()}
+        >
+          <CustomAvatar
+            src={user.avatar}
+            name={`${user.name} ${user.surname}`}
+            loading={isLoading}
+            w="72px"
+            h="72px"
+            flexShrink={0}
+          />
+          <VStack
+            gap={2}
+            justify="flex-start"
+            align="flex-start"
+            flex={1}
+            minW={0}
+          >
+            <Text fontWeight="bold" fontSize="md" overflowWrap="anywhere">
+              {user.name} {user.surname}
+            </Text>
+            <HStack gap={6} align="flex-start" w="100%" minW={0} px={2}>
+              <VStack gap={1} align="flex-start" minW={0}>
+                <Text>@{user.username}</Text>
+                <Text>{parseRole(user.role)}</Text>
+              </VStack>
+              <VStack gap={1} align="flex-start" minW={0}>
+                <HStack color="principal.800" minW={0}>
+                  <IconMail />
+                  <Text overflowWrap="anywhere" color="text.body">
+                    {user.email}
+                  </Text>
+                </HStack>
+                <HStack color="principal.800">
+                  <IconPhone /> <Text color="text.body">{user.phone}</Text>
+                </HStack>
+              </VStack>
             </HStack>
           </VStack>
-          <CustomButton
-            onClick={() => void navigate(`/admin/usuarios/${user.username}`)}
-          >
-            Ver más
-          </CustomButton>
-        </VStack>
+        </HStack>
       )}
     </VStack>
   );

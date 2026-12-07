@@ -1,3 +1,4 @@
+import { pulsableAreaStyle } from "@/styles/styles";
 import { GridItem, Heading, VStack } from "@chakra-ui/react";
 import { useNavigate } from "react-router-dom";
 
@@ -43,25 +44,18 @@ export function CustomGridItem({
         xl: getGridColumn(index, itemCount, 4),
       }}
       color="principal.500"
+      {...pulsableAreaStyle}
       _hover={{
+        ...pulsableAreaStyle._hover,
         "&:not(:active)": {
+          ...pulsableAreaStyle._hover["&:not(:active)"],
           color: "principal.600",
-          transform: "scale(1.05)",
-          shadow: "md",
-          backgroundColor: "background.100",
         },
       }}
       _active={{
+        ...pulsableAreaStyle._active,
         color: "principal.700",
-        transform: "scale(0.95)",
-        shadow: "sm",
-        backgroundColor: "background.200",
       }}
-      transition="all 0.2s"
-      borderRadius="lg"
-      borderWidth="1px"
-      borderColor="gray.200"
-      p={4}
       onClick={() => void navigateTo(gridItem.path)}
     >
       <VStack align="center" justify="center" h="100%">

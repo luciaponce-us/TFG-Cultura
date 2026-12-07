@@ -35,3 +35,23 @@ export const gridStyles: GridProps = {
   gap: 4,
   justifyItems: "center",
 };
+
+export const pulsableAreaStyle = {
+  _hover: {
+    "&:not(:active)": {
+      transform: "scale(1.05)",
+      shadow: "md",
+      backgroundColor: "background.100",
+    },
+  },
+  _active: {
+    transform: "scale(0.95)",
+    shadow: "sm",
+    backgroundColor: "background.200",
+  },
+  transition: "all 0.2s",
+  borderRadius: "lg",
+  borderWidth: "1px",
+  borderColor: "gray.200",
+  p: 4,
+};
