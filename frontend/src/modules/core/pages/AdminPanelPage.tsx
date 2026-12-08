@@ -8,7 +8,11 @@ import {
   IconChartPie4,
   IconFolders,
 } from "@tabler/icons-react";
-import { gridIconStyle, gridStyles, mainContainerStyles } from "@/styles/styles";
+import {
+  gridIconStyle,
+  gridStyles,
+  mainContainerStyles,
+} from "@/styles/styles";
 
 export default function AdminPanelPage() {
   const adminLinks = [
@@ -23,7 +27,7 @@ export default function AdminPanelPage() {
       path: "/admin/prestamos",
     },
     {
-      icon: <IconAlertTriangle style={gridIconStyle}  />,
+      icon: <IconAlertTriangle style={gridIconStyle} />,
       label: "Incidencias",
       onClick: () =>
         toaster.create({
@@ -49,10 +53,7 @@ export default function AdminPanelPage() {
   ];
 
   return (
-    <Flex
-      {...mainContainerStyles}
-      maxW="1000px"
-    >
+    <Flex {...mainContainerStyles} maxW="1000px">
       <Heading as="h1" textAlign="center">
         Panel de administración
       </Heading>

@@ -34,15 +34,21 @@ export async function fetchLoanByCode(
   return handleResponse<LoanResponse>(res);
 }
 
-export async function fetchAllLoans(token: string, page?:number, size?:number,username?:string, itemId?:string): Promise<Paginated<LoanResponse>> {
-  const pageParam = page ? `page=${page}` : '';
-  const sizeParam = size ? `size=${size}` : '';
-  const usernameParam = username ? `username=${username}` : '';
-  const itemIdParam = itemId ? `itemId=${itemId}` : '';
+export async function fetchAllLoans(
+  token: string,
+  page?: number,
+  size?: number,
+  username?: string,
+  itemId?: string,
+): Promise<Paginated<LoanResponse>> {
+  const pageParam = page ? `page=${page}` : "";
+  const sizeParam = size ? `size=${size}` : "";
+  const usernameParam = username ? `username=${username}` : "";
+  const itemIdParam = itemId ? `itemId=${itemId}` : "";
 
   const queryParams = [pageParam, sizeParam, usernameParam, itemIdParam]
-    .filter(param => param !== '')
-    .join('&');
+    .filter((param) => param !== "")
+    .join("&");
   const res = await fetchWithTimeout(LOAN_ROUTES.BASE + `?${queryParams}`, {
     method: "GET",
     headers: { ...authHeaders(token), ...jsonHeaders },

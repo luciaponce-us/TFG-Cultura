@@ -32,12 +32,11 @@ export function AdminLoansPage() {
   }
   const navigate = useNavigate();
 
-  const { data: loansData, isLoading, isError } = useLoans(
-    page,
-    12,
-    filters.username,
-    filters.itemId,
-  );
+  const {
+    data: loansData,
+    isLoading,
+    isError,
+  } = useLoans(page, 12, filters.username, filters.itemId);
 
   const loans = loansData?.content || [];
 
@@ -206,7 +205,7 @@ function LoanRow({
   loan: LoanResponse;
   isMobile: boolean;
 }) {
-    const navigate = useNavigate();
+  const navigate = useNavigate();
   const { data: item, isLoading: itemIsLoading } = useItem(
     loan.itemId,
     loan.itemType,
@@ -245,7 +244,12 @@ function LoanRow({
       ];
 
   return (
-    <Table.Row key={loan.id} _hover={{ bg: "principal.50" }} cursor="pointer" onClick={() => void navigate(`/prestamos/${loan.code}`)}>
+    <Table.Row
+      key={loan.id}
+      _hover={{ bg: "principal.50" }}
+      cursor="pointer"
+      onClick={() => void navigate(`/prestamos/${loan.code}`)}
+    >
       {cells.map((cell) => (
         <Table.Cell key={cell.key} textAlign="center" justifyItems="center">
           {cell.content}
