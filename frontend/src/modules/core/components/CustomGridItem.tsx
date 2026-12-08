@@ -3,7 +3,13 @@ import { GridItem, Heading, VStack } from "@chakra-ui/react";
 import { useNavigate } from "react-router-dom";
 
 interface CustomGridItemProps {
-  gridItem: { icon: React.ReactNode; label: string; path: string };
+  gridItem: {
+    icon: React.ReactNode;
+    label: string;
+  } & (
+    | { path: string; onClick?: never }
+    | { onClick: () => void; path?: never }
+  );
   index: number;
   itemCount: number;
 }
@@ -56,7 +62,14 @@ export function CustomGridItem({
         ...pulsableAreaStyle._active,
         color: "principal.700",
       }}
-      onClick={() => void navigateTo(gridItem.path)}
+      onClick={() => {
+        if (gridItem.path) {
+          void navigateTo(gridItem.path);
+        } else if (gridItem.onClick) {
+          gridItem.onClick();
+        }
+      }}
+      cursor="pointer"
     >
       <VStack align="center" justify="center" h="100%">
         {gridItem.icon}

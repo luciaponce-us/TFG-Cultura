@@ -7,6 +7,7 @@ import {
 } from "@/modules/core/utils/utils";
 import type { LoanCreateRequest, LoanResponse, LoanStatus } from "../types";
 import { LOAN_ROUTES } from "../routes";
+import type { Paginated } from "@/modules/core/types";
 
 export async function createLoan(
   token: string,
@@ -31,6 +32,23 @@ export async function fetchLoanByCode(
   });
 
   return handleResponse<LoanResponse>(res);
+}
+
+export async function fetchAllLoans(token: string, page?:number, size?:number,username?:string, itemId?:string): Promise<Paginated<LoanResponse>> {
+  const pageParam = page ? `page=${page}` : '';
+  const sizeParam = size ? `size=${size}` : '';
+  const usernameParam = username ? `username=${username}` : '';
+  const itemIdParam = itemId ? `itemId=${itemId}` : '';
+
+  const queryParams = [pageParam, sizeParam, usernameParam, itemIdParam]
+    .filter(param => param !== '')
+    .join('&');
+  const res = await fetchWithTimeout(LOAN_ROUTES.BASE + `?${queryParams}`, {
+    method: "GET",
+    headers: { ...authHeaders(token), ...jsonHeaders },
+  });
+
+  return handleResponse<Paginated<LoanResponse>>(res);
 }
 
 export async function updateLoanStatus(
