@@ -1,6 +1,6 @@
 import { Flex, Text } from "@chakra-ui/react";
 import type { Category } from "../types";
-import { isLightColor } from "../utils";
+import { isLightColor } from "@/modules/core/utils/utils";
 
 export function CategoryTag({ category }: { category: Category }) {
   const isLight = isLightColor(category.color);

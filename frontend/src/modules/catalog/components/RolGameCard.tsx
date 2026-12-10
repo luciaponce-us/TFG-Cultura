@@ -9,11 +9,11 @@ import {
   ConfirmDialog,
   CustomButton,
   CustomDialog,
-  toaster,
 } from "@/modules/core/components";
 import { IconPencil, IconTrash } from "@tabler/icons-react";
 import { CreateRolGameDialog } from "./forms/CreateRolGameDialog";
 import { AdminItemInfo } from "./AdminItemInfo";
+import { CreateLoanButton } from "@/modules/loans/components";
 
 export function RolGameCard({ rolgame }: { rolgame: RolGame }) {
   const [isEditOpen, setIsEditOpen] = useState(false);
@@ -116,18 +116,11 @@ export function RolGameCard({ rolgame }: { rolgame: RolGame }) {
               </VStack>
               <HStack justifyContent="space-between" w="100%">
                 <RolGameTypeTag rolgameType={rolgame.type} />
-                <CustomButton
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    toaster.create({
-                      title: "Funcionalidad en desarrollo",
-                      description:
-                        "Esta funcionalidad aún no está disponible. Por favor, inténtalo más tarde.",
-                    });
-                  }}
-                >
-                  Solicitar préstamo
-                </CustomButton>
+                <CreateLoanButton
+                  itemId={rolgame.id}
+                  itemType="ROLGAME"
+                  loanAvailable={rolgame.loanAvailable}
+                />
               </HStack>
             </VStack>
           </VStack>
