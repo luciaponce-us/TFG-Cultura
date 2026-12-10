@@ -69,3 +69,15 @@ export async function updateLoanStatus(
   });
   return handleResponse<LoanResponse>(res);
 }
+
+export async function deleteLoan(
+  token: string,
+  loanCode: string,
+): Promise<void> {
+  const res = await fetchWithTimeout(LOAN_ROUTES.BY_CODE(loanCode), {
+    method: "DELETE",
+    headers: authHeaders(token),
+  });
+
+  return handleResponse<void>(res);
+}

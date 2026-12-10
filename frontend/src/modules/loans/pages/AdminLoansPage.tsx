@@ -1,5 +1,5 @@
 import { useState, type Dispatch, type SetStateAction } from "react";
-import { useLoans } from "../hooks/useLoans";
+import { IconTrash } from "@tabler/icons-react";
 import {
   Flex,
   Grid,
@@ -9,24 +9,33 @@ import {
   Table,
   VStack,
 } from "@chakra-ui/react";
-import { SideBar } from "@/modules/core/components/SideBar";
+import { useNavigate } from "react-router-dom";
+
+import { useItem } from "@/modules/catalog/hooks/useItem";
+
 import {
+  ConfirmDialog,
   CustomButton,
   CustomPagination,
   CustomSearchBar,
+  SideBar,
   TextSecondary,
 } from "@/modules/core/components";
-import { mainContainerStyles } from "@/styles/styles";
-import { useNavigate } from "react-router-dom";
-import type { LoanResponse } from "../types";
+import { useDebounce } from "@/modules/core/hooks/useDebounce";
 import { parseDate, useIsMobile } from "@/modules/core/utils/utils";
-import { useItem } from "@/modules/catalog/hooks/useItem";
+
+import { mainContainerStyles } from "@/styles/styles";
+
 import { LoanStatusTag } from "../components";
+import { useDeleteLoan, useLoans } from "../hooks";
+import type { LoanResponse } from "../types";
 
 export function AdminLoansPage() {
   const [page, setPage] = useState(0);
   const defaultFilters = { username: "", itemId: "" };
   const [filters, setFilters] = useState(defaultFilters);
+  const debouncedUsername = useDebounce(filters.username, 600);
+  const debouncedItemId = useDebounce(filters.itemId, 600);
   function clearFilters() {
     setFilters(defaultFilters);
   }
@@ -36,7 +45,7 @@ export function AdminLoansPage() {
     data: loansData,
     isLoading,
     isError,
-  } = useLoans(page, 12, filters.username, filters.itemId);
+  } = useLoans(page, 12, debouncedUsername, debouncedItemId);
 
   const loans = loansData?.content || [];
 
@@ -159,7 +168,7 @@ function FiltersSection({
 
 function LoansTable({ loans }: { readonly loans: LoanResponse[] }) {
   const isMobile = useIsMobile() ?? false;
-  const mobileHeaders = ["Código", "Usuario", "Ítem", "Estado"];
+  const mobileHeaders = ["Código", "Usuario", "Ítem", "Estado", "Acciones"];
   const defaultHeaders = [
     "Código",
     "Usuario",
@@ -168,6 +177,7 @@ function LoansTable({ loans }: { readonly loans: LoanResponse[] }) {
     "Fecha",
     "Estado",
     "Devolución",
+    "Acciones",
   ];
   const headers = isMobile ? mobileHeaders : defaultHeaders;
 
@@ -243,18 +253,42 @@ function LoanRow({
         { key: "returnDate", content: returnDate },
       ];
 
+  const { mutate: deleteLoan, isPending: isDeleting } = useDeleteLoan();
+  const [isConfirmDialogOpen, setIsConfirmDialogOpen] = useState(false);
+
   return (
-    <Table.Row
-      key={loan.id}
-      _hover={{ bg: "principal.50" }}
-      cursor="pointer"
-      onClick={() => void navigate(`/prestamos/${loan.code}`)}
-    >
-      {cells.map((cell) => (
-        <Table.Cell key={cell.key} textAlign="center" justifyItems="center">
-          {cell.content}
+    <>
+      <Table.Row
+        key={loan.id}
+        _hover={{ bg: "principal.50" }}
+        cursor="pointer"
+        onClick={() => void navigate(`/prestamos/${loan.code}`)}
+      >
+        {cells.map((cell) => (
+          <Table.Cell key={cell.key} textAlign="center" justifyItems="center">
+            {cell.content}
+          </Table.Cell>
+        ))}
+        <Table.Cell textAlign="center" justifyItems="center">
+          <CustomButton
+            onClick={(e) => {
+              e.stopPropagation(); // Prevent the row click event from firing
+              setIsConfirmDialogOpen(true);
+            }}
+            color="rojo"
+            loading={isDeleting}
+          >
+            <IconTrash />
+          </CustomButton>
         </Table.Cell>
-      ))}
-    </Table.Row>
+      </Table.Row>
+      <ConfirmDialog
+        isOpen={isConfirmDialogOpen}
+        setIsOpen={setIsConfirmDialogOpen}
+        handleAction={() => deleteLoan({ loanCode: loan.code })}
+        title="Confirmar eliminación"
+        message={`¿Estás seguro de que deseas eliminar el préstamo ${loan.code}? Esta acción no se puede deshacer.`}
+      />
+    </>
   );
 }
