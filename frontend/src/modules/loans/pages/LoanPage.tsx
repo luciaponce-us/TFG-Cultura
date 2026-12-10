@@ -2,6 +2,7 @@ import {
   Flex,
   Heading,
   HStack,
+  Link,
   Separator,
   Spinner,
   Table,
@@ -62,6 +63,9 @@ export function LoanPage() {
 
   return (
     <Flex {...mainContainerStyles} maxW="520px" minH="400px">
+      <Link onClick={() => window.history.back()} color="principal.800">
+        🡰 Volver atrás
+      </Link>
       {loading && (
         <VStack
           gap={8}
