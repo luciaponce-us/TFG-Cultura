@@ -13,7 +13,11 @@ import { useNavigate } from "react-router-dom";
 import { useItem } from "@/modules/catalog/hooks";
 
 import { useAuth } from "@/modules/core/context/useAuth";
-import { CustomButton, CustomPagination, TextSecondary } from "@/modules/core/components";
+import {
+  CustomButton,
+  CustomPagination,
+  TextSecondary,
+} from "@/modules/core/components";
 import { parseDate, useIsMobile } from "@/modules/core/utils/utils";
 
 import { mainContainerStyles } from "@/styles/styles";

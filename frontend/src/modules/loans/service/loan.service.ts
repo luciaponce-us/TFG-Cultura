@@ -65,7 +65,9 @@ export async function fetchMyLoans(
   const pageParam = page ? `page=${page}` : "";
   const sizeParam = size ? `size=${size}` : "";
 
-  const queryParams = [pageParam, sizeParam].filter((param) => param !== "").join("&");
+  const queryParams = [pageParam, sizeParam]
+    .filter((param) => param !== "")
+    .join("&");
   const res = await fetchWithTimeout(LOAN_ROUTES.MY_LOANS + `?${queryParams}`, {
     method: "GET",
     headers: { ...authHeaders(token), ...jsonHeaders },

@@ -119,10 +119,7 @@ export default function App() {
                 path="/admin/prestamos"
                 element={withRoleProtection(AdminLoansPage, MANAGEMENT_ROLES)}
               />
-              <Route
-                path="/mis-prestamos"
-                element={<MyLoansPage />}
-              />
+              <Route path="/mis-prestamos" element={<MyLoansPage />} />
               {/* PERFIL */}
               <Route path="/perfil" element={<ProfilePage />} />
               <Route path="/perfil/editar" element={<EditProfilePage />} />

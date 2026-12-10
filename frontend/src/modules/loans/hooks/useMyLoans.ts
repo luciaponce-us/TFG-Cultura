@@ -2,10 +2,7 @@ import { useAuth } from "@/modules/core/context/useAuth";
 import { useQuery } from "@tanstack/react-query";
 import { fetchMyLoans } from "../service/loan.service";
 
-export function useMyLoans(
-  page?: number,
-  size?: number
-) {
+export function useMyLoans(page?: number, size?: number) {
   const { token, user } = useAuth();
 
   return useQuery({
