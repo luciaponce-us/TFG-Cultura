@@ -27,7 +27,7 @@ export const NavButton = ({
           bg: "principal.700",
           transform: "scale(0.92)",
         }}
-        fontSize="lg"
+        fontSize="md"
         onClick={onClick}
         {...props}
       >

@@ -59,3 +59,4 @@ export { useUpdateVideogame } from "./useUpdateVideogame";
 export { useVideoGameForm } from "./form/useVideoGameForm";
 
 export { useDeleteItem } from "./useDeleteItem";
+export { useItem } from "./useItem";

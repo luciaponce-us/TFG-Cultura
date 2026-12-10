@@ -11,13 +11,19 @@ import {
   Separator,
   Link,
 } from "@chakra-ui/react";
-import { CustomButton, toaster } from "@/modules/core/components";
 import { useState } from "react";
 import { AdminItemInfoSideBar, ItemDescription } from "../components";
 import { useAuth } from "@/modules/core/context/useAuth";
 import { CategoryTag } from "@/modules/categories/components/CategoryTag";
-import type { CreateItemDialogProps, Item, ItemType } from "../types";
+import {
+  toLoanItemType,
+  type CreateItemDialogProps,
+  type Item,
+  type ItemType,
+} from "../types";
 import { ItemImage } from "../components/ItemImage";
+import { CreateLoanButton } from "@/modules/loans/components/CreateLoanButton";
+import { mainContainerStyles } from "@/styles/styles";
 
 interface ItemPageProps<T extends Item> {
   item: T | undefined;
@@ -116,10 +122,20 @@ export function ItemPage<T extends Item>({
                     </Text>
                   )}
                 </VStack>
-                <LoanButton item={item} hideBelow="md" />
+                <CreateLoanButton
+                  itemId={item.id}
+                  itemType={toLoanItemType(itemType)}
+                  loanAvailable={item.loanAvailable}
+                  hideBelow="md"
+                />
               </HStack>
               <Box alignSelf="flex-end">
-                <LoanButton item={item} hideFrom="md" />
+                <CreateLoanButton
+                  itemId={item.id}
+                  itemType={toLoanItemType(itemType)}
+                  loanAvailable={item.loanAvailable}
+                  hideFrom="md"
+                />
               </Box>
 
               <ItemDescription description={item.description} />
@@ -169,19 +185,7 @@ export function ItemPage<T extends Item>({
           />
         )}
 
-        <Flex
-          bg="background"
-          borderRadius="xl"
-          boxShadow="lg"
-          p={6}
-          align="stretch"
-          justify="flex-start"
-          w="100%"
-          minW={{ base: "100%", md: "800px" }}
-          h="fit-content"
-          gap={6}
-          direction="column"
-        >
+        <Flex {...mainContainerStyles}>
           <Link onClick={() => window.history.back()} color="principal.800">
             🡰 Volver atrás
           </Link>
@@ -197,32 +201,5 @@ export function ItemPage<T extends Item>({
         />
       )}
     </>
-  );
-}
-
-function LoanButton<T extends Item>({
-  item,
-  hideBelow,
-  hideFrom,
-}: {
-  item: T;
-  hideBelow?: "sm" | "md" | "lg" | "xl";
-  hideFrom?: "sm" | "md" | "lg" | "xl";
-}) {
-  return (
-    <CustomButton
-      onClick={() =>
-        toaster.create({
-          title: "Funcionalidad en desarrollo",
-          description: "Esta funcionalidad aún no está disponible.",
-        })
-      }
-      w="fit-content"
-      disabled={!item.loanAvailable}
-      hideBelow={hideBelow}
-      hideFrom={hideFrom}
-    >
-      Solicitar préstamo
-    </CustomButton>
   );
 }

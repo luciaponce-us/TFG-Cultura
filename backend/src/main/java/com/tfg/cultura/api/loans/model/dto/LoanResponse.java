@@ -18,6 +18,7 @@ public class LoanResponse {
 	private final LocalDate rejectionDate; // REJECTED
 	private final String username;
 	private final String itemId;
+	private final String itemType;
 
 	public LoanResponse(Loan loan, String username) {
 		this.id = loan.getId();
@@ -31,5 +32,6 @@ public class LoanResponse {
 		this.rejectionDate = loan.getRejectionDate();
 		this.username = username;
 		this.itemId = loan.getItemId();
+		this.itemType = loan.getItemType().toString();
 	}
 }

@@ -1,5 +1,12 @@
 import type { Category } from "@/modules/categories/types";
+import type { LoanItemType } from "@/modules/loans/types";
 import type { SectionReference } from "@/modules/sections/types";
+import type { VideoGame } from "./videogame";
+import type { Series } from "./series";
+import type { RolGame } from "./rolgame";
+import type { Movie } from "./movie";
+import type { BoardGame } from "./boardgame";
+import type { Book } from "./book";
 
 export interface FiltersGetAllItems {
   nameContains?: string;
@@ -128,6 +135,24 @@ export const ITEM_TYPES = {
 
 export type ItemType = (typeof ITEM_TYPES)[keyof typeof ITEM_TYPES];
 
+// TODO: Unificar estos tipos para que sean iguales
+export function toLoanItemType(itemType: ItemType): LoanItemType {
+  switch (itemType) {
+    case "BOARD_GAME":
+      return "BOARDGAME";
+    case "BOOK":
+      return "BOOK";
+    case "MOVIE":
+      return "MOVIE";
+    case "ROL_GAME":
+      return "ROLGAME";
+    case "SERIES":
+      return "SERIES";
+    case "VIDEO_GAME":
+      return "VIDEOGAME";
+  }
+}
+
 export function getItemTypeUrl(type: ItemType): string {
   switch (type) {
     case ITEM_TYPES.BOARD_GAME:
@@ -144,3 +169,5 @@ export function getItemTypeUrl(type: ItemType): string {
       return "rol";
   }
 }
+
+export type AnyItem = Book | BoardGame | Movie | RolGame | Series | VideoGame;

@@ -29,3 +29,5 @@ AAA026,ACTIVE,2026-10-06,null,2026-10-06,2026-10-13,null,null,usuario1,Blue Exor
 AAA027,REQUESTED,2026-10-08,null,null,null,null,null,socio,La reina de los condenados,BOOK
 AAA028,RETURNED,2026-09-18,null,2026-09-18,2026-10-03,2026-09-30,null,usuario2,La espada del destino,BOOK
 AAA029,CANCELLED,2026-09-30,2026-10-01,null,null,null,null,miembro,El último deseo,BOOK
+AAA030,OVERDUE,2026-09-15,null,2026-09-15,2026-09-30,null,null,socio,El diccionario del mago,BOOK
+AAA031,RETURNED,2026-08-05,null,2026-08-05,2026-08-10,2026-08-18,null,socio,El ladrón de las sombras,BOOK

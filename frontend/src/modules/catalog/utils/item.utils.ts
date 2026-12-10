@@ -165,3 +165,24 @@ export function getPlaceholder(itemType: ItemType): string {
       return PLACEHOLDER.VIDEOGAME;
   }
 }
+
+export function getItemUrl(
+  item: Book | BoardGame | Movie | RolGame | Series | VideoGame | undefined,
+  itemType: ItemType,
+): string {
+  if (!item) return "";
+  switch (itemType) {
+    case ITEM_TYPES.BOARD_GAME:
+      return `/catalogo/juegos-de-mesa/${item.id}`;
+    case ITEM_TYPES.BOOK:
+      return `/catalogo/libros/${item.id}`;
+    case ITEM_TYPES.MOVIE:
+      return `/catalogo/peliculas/${item.id}`;
+    case ITEM_TYPES.ROL_GAME:
+      return `/catalogo/rol/${(item as RolGame).saga.id}`;
+    case ITEM_TYPES.SERIES:
+      return `/catalogo/series/${item.id}`;
+    case ITEM_TYPES.VIDEO_GAME:
+      return `/catalogo/videojuegos/${item.id}`;
+  }
+}

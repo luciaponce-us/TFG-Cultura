@@ -1,6 +1,11 @@
 import type { Role, User } from "@/modules/users/types";
 import type { ReactNode } from "react";
-import { IconUser, IconBubble, IconSettings } from "@tabler/icons-react";
+import {
+  IconUser,
+  IconBubble,
+  IconSettings,
+  IconBox,
+} from "@tabler/icons-react";
 
 export type NavLink = {
   icon: ReactNode | null;
@@ -34,6 +39,7 @@ export const CATALOG_SUBMENU_LINKS: NavLink[] = [
 export const LOGGED_USER_LINKS: NavLink[] = [
   { icon: <IconUser />, title: "Mi perfil", href: "/perfil" },
   { icon: <IconBubble />, title: "Mis sugerencias", href: "/mis-sugerencias" },
+  { icon: <IconBox />, title: "Mis préstamos", href: "/mis-prestamos" },
 ];
 
 export const ADMIN_LINKS: NavLink[] = [

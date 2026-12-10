@@ -1,4 +1,5 @@
 export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL as string;
+export const FRONTEND_URL = window.location.origin;
 import type { ChangeEvent, Dispatch, SetStateAction } from "react";
 import type { ApiError } from "../types";
 import { ApiException } from "../types";
@@ -194,4 +195,16 @@ export function parseDate(date: string): string {
   const month = (dateObj.getMonth() + 1).toString().padStart(2, "0");
   const year = dateObj.getFullYear();
   return `${day}/${month}/${year}`;
+}
+
+export function isLightColor(color: string): boolean {
+  const hex = color.replace("#", "");
+
+  const r = parseInt(hex.substring(0, 2), 16) / 255;
+  const g = parseInt(hex.substring(2, 4), 16) / 255;
+  const b = parseInt(hex.substring(4, 6), 16) / 255;
+
+  const luminance = 0.299 * r + 0.587 * g + 0.114 * b;
+
+  return luminance > 0.7;
 }

@@ -9,7 +9,7 @@ import {
 import type { RolSaga } from "../../types/rolgame";
 import { TextSecondary } from "@/modules/core/components/text/TextSecondary";
 import { toaster } from "@/modules/core/components/toaster/toaster";
-import { Box, Grid, Heading, Link, VStack } from "@chakra-ui/react";
+import { Box, Flex, Grid, Heading, Link, VStack } from "@chakra-ui/react";
 import {
   CustomButton,
   CustomPagination,
@@ -23,6 +23,7 @@ import { ItemCard } from "../../components";
 import type { CreateItemDialogProps } from "../../types/props";
 import { CategoriesSelect } from "@/modules/categories/components";
 import { useDebounce } from "@/modules/core/hooks/useDebounce";
+import { mainContainerStyles } from "@/styles/styles";
 
 interface ItemsPageProps<T extends { id: string; name?: string }> {
   getAllHook: (
@@ -158,19 +159,12 @@ export function ItemsPage<T extends Item | RolSaga>({
           </VStack>
         </SideBar>
       )}
-      <VStack
-        bg="background"
-        borderRadius="xl"
-        boxShadow="lg"
+      <Flex
+        {...mainContainerStyles}
         p={{ base: 4, md: 6 }}
         align="center"
-        justify="flex-start"
-        w="100%"
-        minW={{ base: "100%", md: "800px" }}
         maxW="800px"
-        h="fit-content"
         minH="80vh"
-        gap={6}
         flex={1}
       >
         <Heading as="h1">{title}</Heading>
@@ -204,7 +198,7 @@ export function ItemsPage<T extends Item | RolSaga>({
             size={paginatedItems.size}
           />
         )}
-      </VStack>
+      </Flex>
       {CreateDialogComponent && isCreateDialogOpen && (
         <CreateDialogComponent
           isOpen

@@ -11,7 +11,7 @@ export const SideBar = ({
 }: SideBarProps) => {
   return (
     <Flex
-      bg="background"
+      bg="background.50"
       borderRadius="xl"
       boxShadow="md"
       p={6}
