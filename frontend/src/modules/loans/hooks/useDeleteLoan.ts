@@ -19,8 +19,7 @@ export function useDeleteLoan() {
       if (!token) {
         toaster.create({
           title: "Inicia sesión para eliminar préstamos",
-          description:
-            "Necesitas iniciar sesión para eliminar este préstamo.",
+          description: "Necesitas iniciar sesión para eliminar este préstamo.",
           type: "error",
         });
         return;
