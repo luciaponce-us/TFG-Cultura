@@ -2,6 +2,36 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.3.0](https://github.com/luciaponce-us/TFG-Cultura/compare/v1.2.2...v1.3.0) (2026-12-10)
+
+
+### Features
+
+* **core:** :sparkles: add background color and custom footer to CustomDialog ([bc2d24b](https://github.com/luciaponce-us/TFG-Cultura/commit/bc2d24be3c07f4d4f0a9c9e55aaa005e253d1293))
+* **frontend:** :lipstick: add reusable styles ([a5f4efc](https://github.com/luciaponce-us/TFG-Cultura/commit/a5f4efc3907a43b058302038ed498c48aefea371))
+* **loans:** :lipstick: add back navigation link to LoanPage ([012df21](https://github.com/luciaponce-us/TFG-Cultura/commit/012df21127fec41f4bf54de4e11647bfa5ca432f)), closes [#54](https://github.com/luciaponce-us/TFG-Cultura/issues/54)
+* **loans:** :lipstick: improve loan creation UI ([577e6a9](https://github.com/luciaponce-us/TFG-Cultura/commit/577e6a91a0fcf496b4a7dbd053a39a03ee7a0a81)), closes [#54](https://github.com/luciaponce-us/TFG-Cultura/issues/54)
+* **loans:** :lipstick: improve LoanPage UI ([9f80efb](https://github.com/luciaponce-us/TFG-Cultura/commit/9f80efbfe381172b79b2c0ad12465e0c841dedeb)), closes [#54](https://github.com/luciaponce-us/TFG-Cultura/issues/54)
+* **loans:** :lipstick: improve LoanPage UI during loading and error states ([c5c1c17](https://github.com/luciaponce-us/TFG-Cultura/commit/c5c1c173d2e8c3d4308fe84a5f2b4247eb3b926b)), closes [#54](https://github.com/luciaponce-us/TFG-Cultura/issues/54)
+* **loans:** :sparkles: add item type to LoanResponse ([7b6529a](https://github.com/luciaponce-us/TFG-Cultura/commit/7b6529acccb472a0c80d78156477dfa416ee46d3))
+* **loans:** :sparkles: add loan creation service, hook, and basic UI ([fa5e0c7](https://github.com/luciaponce-us/TFG-Cultura/commit/fa5e0c746c6c2a77206d6cfd0f11cc9b081e16fb)), closes [#54](https://github.com/luciaponce-us/TFG-Cultura/issues/54)
+* **loans:** :sparkles: add LoanPage (WIP) ([816160a](https://github.com/luciaponce-us/TFG-Cultura/commit/816160a83d97b70470dfa64839d82b112d172543)), closes [#54](https://github.com/luciaponce-us/TFG-Cultura/issues/54)
+* **loans:** :sparkles: add LoanStatusTag and ItemTypeLink to LoanPage ([5a9eebf](https://github.com/luciaponce-us/TFG-Cultura/commit/5a9eebfda71ab8c3b1df37421d5251a80eb593b8)), closes [#54](https://github.com/luciaponce-us/TFG-Cultura/issues/54)
+* **loans:** :sparkles: add user information to LoanPage ([6ccdd5d](https://github.com/luciaponce-us/TFG-Cultura/commit/6ccdd5d380baa7bd521837e2e9e10b1b103a8e2e)), closes [#54](https://github.com/luciaponce-us/TFG-Cultura/issues/54)
+* **loans:** :sparkles: implement get loan by code hooks ([650d550](https://github.com/luciaponce-us/TFG-Cultura/commit/650d5506f139d100edae044ddd426b4c146e015c)), closes [#54](https://github.com/luciaponce-us/TFG-Cultura/issues/54)
+* **loans:** :sparkles: implement loan deleting for administrators ([3eaf615](https://github.com/luciaponce-us/TFG-Cultura/commit/3eaf6158172c2a036c0ef6c69d9760d90561b831)), closes [#54](https://github.com/luciaponce-us/TFG-Cultura/issues/54)
+* **loans:** :sparkles: implement loan listing for administrators ([bd78bfc](https://github.com/luciaponce-us/TFG-Cultura/commit/bd78bfc4bca9dd1f0639e2c40897908ce251f385)), closes [#54](https://github.com/luciaponce-us/TFG-Cultura/issues/54)
+* **loans:** :sparkles: implement loan status updates ([438bf49](https://github.com/luciaponce-us/TFG-Cultura/commit/438bf49e27e0de3571d91cbd2dbdd9950f7ffc7a)), closes [#54](https://github.com/luciaponce-us/TFG-Cultura/issues/54)
+* **loans:** :sparkles: implement MyLoansPage ([1fdced4](https://github.com/luciaponce-us/TFG-Cultura/commit/1fdced456988d231b0b75a63701412bf8f7be270)), closes [#54](https://github.com/luciaponce-us/TFG-Cultura/issues/54)
+* **loans:** :sparkles: implement rol game loan creation ([1d62d88](https://github.com/luciaponce-us/TFG-Cultura/commit/1d62d88081c6c9b8004c7bff388f6c875b9af378)), closes [#54](https://github.com/luciaponce-us/TFG-Cultura/issues/54)
+
+
+### Bug Fixes
+
+* **frontend:** :bug: fix SocialLink alignment ([a4e3a0e](https://github.com/luciaponce-us/TFG-Cultura/commit/a4e3a0e1781bc60b0b1f4ca253927aa9e331f27a))
+* **loans:** :ambulance: restrict non-admin users to deleting cancelled or rejected loans ([672e53b](https://github.com/luciaponce-us/TFG-Cultura/commit/672e53b4f7d05b41b58095ca8af7ee8d5ad100fb))
+* **loans:** :ambulance: restrict non-admin users to deleting cancelled or rejected loans ([cf878e3](https://github.com/luciaponce-us/TFG-Cultura/commit/cf878e3412984167cbc228644637d7b6a12609cd)), closes [#99](https://github.com/luciaponce-us/TFG-Cultura/issues/99)
+
 ## [1.2.2](https://github.com/luciaponce-us/TFG-Cultura/compare/v1.2.1...v1.2.2) (2026-11-30)
 
 
