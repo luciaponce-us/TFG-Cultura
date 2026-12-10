@@ -50,7 +50,7 @@ import { CategoriesPage } from "@/modules/categories/pages";
 
 import { SectionsPage } from "@/modules/sections/pages";
 
-import { AdminLoansPage, LoanPage } from "@/modules/loans/pages";
+import { AdminLoansPage, LoanPage, MyLoansPage } from "@/modules/loans/pages";
 
 import { type Role, MANAGEMENT_ROLES } from "./modules/users/types";
 
@@ -118,6 +118,10 @@ export default function App() {
               <Route
                 path="/admin/prestamos"
                 element={withRoleProtection(AdminLoansPage, MANAGEMENT_ROLES)}
+              />
+              <Route
+                path="/mis-prestamos"
+                element={<MyLoansPage />}
               />
               {/* PERFIL */}
               <Route path="/perfil" element={<ProfilePage />} />

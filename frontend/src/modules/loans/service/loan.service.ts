@@ -57,6 +57,23 @@ export async function fetchAllLoans(
   return handleResponse<Paginated<LoanResponse>>(res);
 }
 
+export async function fetchMyLoans(
+  token: string,
+  page?: number,
+  size?: number,
+): Promise<Paginated<LoanResponse>> {
+  const pageParam = page ? `page=${page}` : "";
+  const sizeParam = size ? `size=${size}` : "";
+
+  const queryParams = [pageParam, sizeParam].filter((param) => param !== "").join("&");
+  const res = await fetchWithTimeout(LOAN_ROUTES.MY_LOANS + `?${queryParams}`, {
+    method: "GET",
+    headers: { ...authHeaders(token), ...jsonHeaders },
+  });
+
+  return handleResponse<Paginated<LoanResponse>>(res);
+}
+
 export async function updateLoanStatus(
   token: string,
   loanCode: string,
